@@ -218,6 +218,9 @@ var WAHYU_LOGOS = {
     rest.forEach(function(el, i){ steps.push([el, t + i * 240]); });
     steps.forEach(function(st){ setTimeout(function(){ st[0].classList.add('st-on'); }, reduced ? 0 : st[1]); });
     frozen = true;
+    // kunci gaya garis nama: begitu panggung mulai bergerak, mode campur (difference) atau polos ditetapkan lewat gaya inline dan tidak bisa berganti lagi
+    // oleh apa pun setelahnya (kelas lite/low, perubahan bagian lain, dsb). Warna polos tetap ikut tema lewat var(--s-ink).
+    (function(){ var lt = stage.classList.contains('lite'); lnEl.style.setProperty('mix-blend-mode', lt ? 'normal' : 'difference'); lnEl.style.setProperty('-webkit-text-stroke-width', '1.4px'); lnEl.style.setProperty('-webkit-text-stroke-color', lt ? 'var(--s-ink)' : '#fff'); })();
     setTimeout(startGlint, reduced ? 0 : 4200);   // setelah semua logo masuk
   }
   // nama baru mulai berjalan setelah font Anton benar-benar siap (kalau tidak, huruf berganti rupa mendadak di tengah jalan); panjang jalur disesuaikan lebar layar
@@ -337,7 +340,6 @@ var I18N = (function(){
     'Materi dan Dokumen':'Materials and Documents','Poster, foto yang didesain, dan konten visual.':'Posters, designed photos, and visual content.','Riset materi, presentasi, dan dokumen yang tertata rapi.':'Researching materials, presentations, and neatly organized documents.',
     '<mark>Ide gila</mark> <span class="tt-arrow">→</span> <mark>karya nyata</mark>':'<mark>Crazy ideas</mark> <span class="tt-arrow">→</span> <mark>real work</mark>',
     'Kreatif, teknis, end-to-end.':'Creative, technical, end to end.',
-    'Kalau idenya dari saya, saya kerjakan sendiri sampai selesai. Apa pun yang dibutuhkan, dari merancang, merencanakan, sampai membangun, saya lakukan, dan kalau ada yang belum bisa, saya pelajari dulu. Dari ide yang masih mentah sampai siap dinikmati, tanggung jawabnya ada pada saya. Situs ini contohnya.':'If the idea is mine, I see it through myself. Whatever it takes, from designing and planning to building, I do it, and if there is something I cannot do yet, I learn it first. From a raw idea to something ready to enjoy, the responsibility is mine. This site is an example.',
     'SALAH SATU MAHAKARYA':'ONE OF MY MASTERPIECES','Salah satu mahakarya saya adalah ini: web CV.':'One of my masterpieces is this one: the web CV.','Sebuah web yang dirancang untuk menjelaskan diri saya kepada banyak orang dengan berbagai tipe, tanpa kehilangan rasa nyaman.':'A website designed to explain me to many kinds of people, without losing the feeling of comfort.','Aktifkan mode serius':'Turn on serious mode','Kembali ke mode biasa':'Back to normal mode',
     'Kebahasaan':'Language','Teknokratis dan to the point':'Technocratic and to the point','Psikologis dan kebiasaan':'Psychology and habits','Detail brutal':'Brutal detail',
     'Informatif dan mudah dicerna: kalimatnya pendek, istilah teknis dijelaskan, dan tersedia dalam dua bahasa.':'Informative and easy to digest: short sentences, technical terms explained, and available in two languages.',
@@ -346,12 +348,11 @@ var I18N = (function(){
     'Dirancang supaya nyaman: satu bagian per layar, menu dalam jangkauan jempol, mengikuti pengaturan "kurangi gerakan", tanpa iklan dan tanpa pop-up.':'Designed to feel comfortable: one section per screen, a menu within thumb reach, respecting the reduce-motion setting, no ads and no pop-ups.',
     'Kalau ingin tahu lebih dalam, ada mode serius yang memperlihatkan seberapa banyak informasi yang bisa digali dari satu halaman.':'If you want to dig deeper, a serious mode shows how much information can be found on a single page.',
     'KARYA UNGGULAN':'FEATURED WORK','Karya unggulan saya: situs CV ini.':'Featured work: this CV site.','Dirancang untuk memperkenalkan saya kepada beragam orang, dengan tetap nyaman dibaca dan dipakai.':'Designed to introduce me to many kinds of people, while staying comfortable to read and use.','Lihat angka dan ukuran asli di balik halaman ini.':'See the real numbers and sizes behind this page.','Kreatif · Teknis · End-to-end':'Creative · Technical · End-to-end','Merancang alur dan tampilan, membangun web dari nol, serta menyusun poster, materi, dan dokumen yang rapi.':'Designing flows and interfaces, building the web from scratch, and putting together posters, materials, and neat documents.','Komunikasi yang jelas':'Clear communication','Informasi disusun ringkas dan mudah dicerna, dengan istilah teknis yang dijelaskan serta dua bahasa, Indonesia dan Inggris.':'Information is organized briefly and is easy to digest, with technical terms explained and two languages, Indonesian and English.','Kreativitas yang berkesan':'Memorable creativity','Intro bergerak, gradasi lembut, dan interaksi halus, supaya setiap kunjungan terasa memiliki identitas.':'A moving intro, soft gradients, and gentle interactions, so every visit feels like it has an identity.','Efisien dan langsung ke inti':'Efficient and straight to the point','Identitas, bidang, dan kontak sudah terbaca di layar pertama, tanpa scroll panjang dan tanpa membuang waktu.':'Identity, field, and contact are readable on the first screen, with no long scrolling and no wasted time.','Dirancang untuk kenyamanan':'Designed for comfort','Satu bagian per layar, menu dalam jangkauan jempol, mengikuti pengaturan kurangi gerakan, serta bebas iklan dan pop-up.':'One section per screen, a menu within thumb reach, respecting the reduce-motion setting, and free of ads and pop-ups.','Kedalaman bagi yang ingin tahu':'Depth for the curious','Mode serius menampilkan angka dan ukuran asli di balik halaman, sehingga setiap klaim dapat diperiksa.':'Serious mode shows the real numbers and sizes behind the page, so every claim can be checked.',
-    'Karya yang merepresentasikan saya sepenuhnya: situs CV ini.':'The work that fully represents me: this CV site.','Ketuk tiap poin untuk melihat buktinya.':'Tap each point to see the proof.','Setiap klaim di atas bisa diperiksa langsung, sampai ke ukuran tiap elemen di halaman ini.':'Every claim above can be checked directly, down to the size of every element on this page.',
-    'Kalau idenya dari saya, saya kerjakan sendiri sampai selesai: merancang, merencanakan, membangun, dan mempelajari apa pun yang belum saya kuasai. Kalau idenya dari pihak lain, kita adu gagasan dulu: saya riset, dan begitu cocok, baru kita jalankan. Dari ide mentah sampai siap dinikmati, tanggung jawabnya ada pada saya. Situs ini contohnya.':'If the idea is mine, I see it through myself: designing, planning, building, and learning whatever I have not mastered yet. If the idea comes from someone else, we trade ideas first: I research it, and once it fits, we run with it. From a raw idea to something ready to enjoy, the responsibility is mine. This site is an example.','Intro bergerak, gradasi lembut, dan interaksi halus, semuanya dirancang dari nol tanpa template, supaya setiap kunjungan terasa punya identitas.':'A moving intro, soft gradients, and gentle interactions, all designed from scratch without a template, so every visit feels like it has an identity.','Dibangun dengan bantuan AI sebagai alat. Konsep, keputusan desain, dan arah kerjanya dari saya.':'Built with AI as a tool. The concept, design decisions, and direction are mine.','BUKTI LAIN':'OTHER PROOF','Dua tahun belajar mandiri, tanpa platform berbayar.':'Two years of self-learning, without paid platforms.','Saya membangun platform belajar sendiri sebagai pengganti platform berbayar, supaya belajar tetap gratis, dan menjalaninya secara konsisten selama dua tahun. Hasil belajarnya saya dokumentasikan lewat konten edukasi dengan desain grafis yang nyaman dibaca dan isi yang masuk akal.':'I built my own learning platform as a replacement for paid ones, so learning stays free, and I have kept at it consistently for two years. I document what I learn through educational content with graphic design that is comfortable to read and content that makes sense.','Bahasa Indonesia':'Indonesian','Bahasa Inggris':'English','Matematika':'Mathematics','Fisika':'Physics','Kimia':'Chemistry','Biologi':'Biology','Sepertinya bisa diajak kerja sama?':'Seem like someone you could work with?','Lihat dulu hasilnya, lalu ajak saya ngobrol.':'See the results first, then reach out to me.','Lihat Portofolio':'See the portfolio','Langsung hubungi':'Reach out directly',
-    'Dibangun dengan bantuan AI sebagai alat. Konsep, alur berpikir, dan keputusan desainnya dari saya.':'Built with AI as a tool. The concept, line of thinking, and design decisions are mine.','Siswa DKV yang berani masuk ke ranah teknis. Saya merancang tampilan, lalu membangunnya sampai jadi, dari ide mentah sampai siap dinikmati.':'A DKV student who dares to step into the technical side. I design the look, then build it until it works, from a raw idea to something ready to enjoy.','Terbuka untuk proyek dan jasa konsultasi. Lihat dulu hasilnya, lalu ajak saya ngobrol.':'Open to projects and consulting. See the results first, then reach out to me.','BELAJAR MANDIRI':'SELF-STUDY','Saya membangun platform belajar sendiri sebagai pengganti platform berbayar, supaya belajar tetap gratis.':'I built my own learning platform to replace paid ones, so learning stays free.','Bahan ajar disusun sendiri dalam bentuk PDF':'Study materials I compile myself as PDFs','Bank soal sekitar 150 butir, dibuat lewat NotebookLM':'A question bank of about 150 items, generated with NotebookLM','Puluhan konten edukasi dengan desain grafis':'Dozens of educational posts with graphic design','Indonesia · Inggris · Matematika · Fisika · Kimia · Biologi':'Indonesian · English · Mathematics · Physics · Chemistry · Biology','PRODUSER':'PRODUCER','Produser film tugas akhir DKV.':'Producer of the DKV final-project film.','dari 9 kelompok di kelas':'out of 9 groups in the class','Memimpin kelompok 10 orang dari rencana sampai hasil akhir.':'Led a group of 10 from plan to final result.','CARA BEKERJA SAMA':'WORKING TOGETHER','Jelas di awal':'Clear from the start','Brief, ruang lingkup, dan imbalan disepakati sebelum mulai.':'Brief, scope, and compensation are agreed before starting.','Waktu yang dihormati':'Time that is respected','Jam kerja ditentukan bersama dan dipatuhi kedua pihak.':'Working hours are set together and kept by both sides.','Langsung ke inti':'Straight to the point','Komunikasi lugas, tanpa kode-kodean, dengan respons cepat.':'Direct communication, no guessing games, with quick responses.',
+    'Karya yang merepresentasikan saya sepenuhnya: situs CV ini.':'The work that fully represents me: this CV site.','Ketuk tiap poin untuk melihat buktinya.':'Tap each point to see the proof.','Setiap klaim di atas bisa diperiksa langsung, sampai ke ukuran tiap elemen di halaman ini.':'Every claim above can be checked directly, down to the size of every element on this page.','Intro bergerak, gradasi lembut, dan interaksi halus, semuanya dirancang dari nol tanpa template, supaya setiap kunjungan terasa punya identitas.':'A moving intro, soft gradients, and gentle interactions, all designed from scratch without a template, so every visit feels like it has an identity.','Dibangun dengan bantuan AI sebagai alat. Konsep, keputusan desain, dan arah kerjanya dari saya.':'Built with AI as a tool. The concept, design decisions, and direction are mine.','BUKTI LAIN':'OTHER PROOF','Dua tahun belajar mandiri, tanpa platform berbayar.':'Two years of self-learning, without paid platforms.','Saya membangun platform belajar sendiri sebagai pengganti platform berbayar, supaya belajar tetap gratis, dan menjalaninya secara konsisten selama dua tahun. Hasil belajarnya saya dokumentasikan lewat konten edukasi dengan desain grafis yang nyaman dibaca dan isi yang masuk akal.':'I built my own learning platform as a replacement for paid ones, so learning stays free, and I have kept at it consistently for two years. I document what I learn through educational content with graphic design that is comfortable to read and content that makes sense.','Bahasa Indonesia':'Indonesian','Bahasa Inggris':'English','Matematika':'Mathematics','Fisika':'Physics','Kimia':'Chemistry','Biologi':'Biology','Sepertinya bisa diajak kerja sama?':'Seem like someone you could work with?','Lihat dulu hasilnya, lalu ajak saya ngobrol.':'See the results first, then reach out to me.','Lihat Portofolio':'See the portfolio','Langsung hubungi':'Reach out directly',
+    'Dibangun dengan bantuan AI sebagai alat. Konsep, alur berpikir, dan keputusan desainnya dari saya.':'Built with AI as a tool. The concept, line of thinking, and design decisions are mine.','Seseorang yang gemar akan berbagai ide gila, di bidang seni maupun teknis. Dari merancang hingga mewujudkannya sampai tuntas.':'Someone who loves all kinds of wild ideas, in art and in technology. From designing them to bringing them to life, all the way through.','Terbuka untuk proyek dan jasa konsultasi. Lihat dulu hasilnya, lalu ajak saya ngobrol.':'Open to projects and consulting. See the results first, then reach out to me.','BELAJAR MANDIRI':'SELF-STUDY','Saya membangun platform belajar sendiri sebagai pengganti platform berbayar, supaya belajar tetap gratis.':'I built my own learning platform to replace paid ones, so learning stays free.','Bahan ajar disusun sendiri dalam bentuk PDF':'Study materials I compile myself as PDFs','Bank soal sekitar 150 butir, dibuat lewat NotebookLM':'A question bank of about 150 items, generated with NotebookLM','Puluhan konten edukasi dengan desain grafis':'Dozens of educational posts with graphic design','Indonesia · Inggris · Matematika · Fisika · Kimia · Biologi':'Indonesian · English · Mathematics · Physics · Chemistry · Biology','PRODUSER':'PRODUCER','Produser film tugas akhir DKV.':'Producer of the DKV final-project film.','dari 9 kelompok di kelas':'out of 9 groups in the class','Memimpin kelompok 10 orang dari rencana sampai hasil akhir.':'Led a group of 10 from plan to final result.','CARA BEKERJA SAMA':'WORKING TOGETHER','Jelas di awal':'Clear from the start','Brief, ruang lingkup, dan imbalan disepakati sebelum mulai.':'Brief, scope, and compensation are agreed before starting.','Waktu yang dihormati':'Time that is respected','Jam kerja ditentukan bersama dan dipatuhi kedua pihak.':'Working hours are set together and kept by both sides.','Langsung ke inti':'Straight to the point','Komunikasi lugas, tanpa kode-kodean, dengan respons cepat.':'Direct communication, no guessing games, with quick responses.',
     'Perpaduan berbagai ilmu':'A blend of many disciplines','Desain visual, UI/UX, bahasa, dan psikologi pengguna dipadukan dalam satu karya, bukan sekadar tampilan yang bagus.':'Visual design, UI/UX, language, and user psychology are blended into one work, not just a good-looking interface.',
-    'Situs ini, dalam enam sisi saya.':'This site, in six sides of me.','Tiga pasang sisi yang berlawanan. Pilih satu dari tiap pasang, dan situsnya ikut berubah.':'Three pairs of opposite sides. Pick one from each pair, and the site changes with you.','Ketuk untuk mencoba · satu pilihan per pasang':'Tap to try · one choice per pair','Kembali ke bawaan':'Back to default','Aku itu':'I am','Tenang rapi':'Calm and tidy','Situs melunak: sudut membulat, jarak lebih lega, dan gerakan melambat. Cocok untuk dibaca santai.':'The site softens: rounder corners, more space, slower motion. Good for relaxed reading.','Berani tegas':'Bold and firm','Situs menegas: kontras naik, judul tebal huruf besar, dan sudut tajam. Cocok untuk yang suka langsung.':'The site sharpens: higher contrast, bold uppercase headings, and sharp corners. Good for those who like it direct.','Ringkas langsung':'Brief and direct','Keterangan dipangkas jadi dua baris, sehingga hanya inti yang tampil. Cocok untuk yang sedang buru-buru.':'Descriptions are trimmed to two lines, so only the essence shows. Good for those in a hurry.','Keterangan panjang dipangkas jadi dua baris. Hanya intinya yang tampil.':'Long descriptions are trimmed to two lines. Only the essence shows.','Detail mendalam':'Deep detail','Semua keterangan tampil utuh dan setiap kartu diberi label ukuran aslinya. Cocok untuk yang teliti.':'Every description shows in full and each card is labeled with its real size. Good for the meticulous.','Semua keterangan tampil utuh, dan setiap kartu diberi label ukuran aslinya.':'Every description shows in full, and each card is labeled with its real size.','Kreatif bebas':'Creative and free','Judul berganti huruf miring berseri, kartu sedikit miring, dan warna lebih hidup. Cocok untuk yang suka gaya.':'Headings switch to serif italics, cards tilt slightly, and colors come alive. Good for those who love style.','Judul berganti huruf miring berseri, kartu sedikit miring, dan warna lebih hidup.':'Headings switch to serif italics, cards tilt slightly, and colors come alive.','Teknis presisi':'Technical and precise','Judul berganti huruf mono, sudut dirapikan, dan kisi blueprint muncul. Cocok untuk yang suka presisi.':'Headings switch to monospace, corners tighten, and a blueprint grid appears. Good for those who love precision.','Judul berganti huruf mono, sudut dirapikan, dan kisi blueprint muncul di latar.':'Headings switch to monospace, corners tighten, and a blueprint grid appears behind.',
-    'Dulu':'Before','Sekarang':'Now','Jenjang menengah pertama':'Junior high school','Desain Visual':'Visual Design','Tentang':'About','CERITA':'STORY','PENGALAMAN':'EXPERIENCE','Situs yang lagi kamu buka ini bikinan sendiri.':'This site you are looking at, I built myself.','Desain Komunikasi Visual':'Visual Communication Design','Lihat perjalanan lengkap':'See the full journey','Lulus 2027':'Graduating 2027','Kreatif':'Creative',
+    'Situs ini, dalam enam sisi saya.':'This site, in six sides of me.','Kembali ke bawaan':'Back to default','Berasal dari dunia humaniora, tetapi gemar menjelajahi dunia saintek.':'From the world of the humanities, yet happy to explore the world of science and technology.','Ide dipecah menjadi beberapa bagian: rencanakan, eksekusi, uji, sampai selesai.':'Ideas are split into parts: plan, execute, test, through to the end.','Kamu punya ide gila di bidang seni maupun teknologi dan ingin mewujudkannya? Kamu bisa bekerja sama dengan saya. Saya akan merancang dan mengarahkannya hingga selesai, sambil mempelajari hal-hal yang belum saya kuasai. Kita diskusikan dulu: saya riset, lalu kita jalankan setelah cocok. Saya dampingi dari gagasan awal hingga siap digunakan.':'Got a wild idea in art or technology and want to make it real? You can work with me. I will design it and direct it through to the end, learning whatever I have yet to master along the way. We discuss it first: I research, then we proceed once it fits. I will see it through from the first idea to ready for use.','Latar':'Background','Saya siswa DKV yang tidak berhenti di gambar. Saya penasaran cara kerja di baliknya, jadi sisi teknisnya ikut saya pelajari.':'I am a DKV student who does not stop at pictures. I am curious how things work behind them, so I learn the technical side too.','Idenya dari saya: saya rancang sampai selesai. Dari pihak lain: kita adu gagasan dulu, lalu jalan bersama.':'If the idea is mine: I design it through to the end. If it comes from others: we debate it first, then go together.','Enam sifat saya saat bekerja, dalam tiga pasang.':'Six traits of mine at work, in three pairs.','<span class="ap-t1">Satu situs,</span> <span class="ap-em">enam sisi</span> <span class="ap-t3">saya.</span>':'<span class="ap-t1">One site,</span> <span class="ap-em">six sides</span> <span class="ap-t3">of me.</span>','Enam sifat yang paling sering muncul saat saya bekerja. Pilih satu dari tiap pasang, dan situs ikut terasa seperti saya di sisi itu.':'Six traits that show up most when I work. Pick one from each pair, and the site feels like me on that side.','Saya siswa DKV yang tidak berhenti di gambar. Saya penasaran bagaimana sesuatu bekerja di baliknya, jadi sisi teknisnya ikut saya pelajari.':'I am a DKV student who does not stop at pictures. I am curious how things work behind them, so I learn the technical side too.','Cara bekerja':'How I work','Yang saya jaga':'What I protect','Kalau bekerja sama':'When we work together','Ide besar saya pecah jadi langkah kecil, lalu saya rancang, arahkan, dan uji. Teknisnya dibantu AI; keputusan tetap di saya.':'I break big ideas into small steps, then design, direct, and test them. The technical part is assisted by AI; the decisions stay with me.','Hasil yang manusiawi, sesuai keinginanmu, dan sebisa mungkin melampaui harapan.':'Results that feel human, match what you want, and exceed expectations where possible.','Idenya dari saya: saya rancang dan arahkan sampai selesai. Dari pihak lain: kita adu gagasan dulu, lalu jalan bersama.':'If the idea is mine: I design and direct it to the end. If it comes from others: we debate it first, then go together.','Saya peka pada alur yang mulus dan tampilan yang simetris. Kalau rapi, saya tenang.':'I am sensitive to smooth flow and symmetrical layouts. When things are tidy, I am calm.','Santai di luar, tegas kalau sudah bekerja. Saya berani mengambil keputusan.':'Easygoing outside, firm once I am working. I dare to make decisions.','Saya suka langsung ke inti: pilihan yang jelas, rekomendasi yang tegas.':'I like getting to the point: clear options, firm recommendations.','Kalau sesuatu penting, saya gali sampai detail yang jarang dilihat orang.':'When something matters, I dig into details people rarely notice.','Saya suka bereksperimen dengan ide gila, lalu menjadikannya nyata.':'I like experimenting with wild ideas, then making them real.','Saya penasaran cara kerja sesuatu, dan ingin hasilnya presisi dan bisa diuji.':'I am curious how things work, and want results that are precise and testable.','minggu rutin':'weeks running','konten':'posts','akun':'accounts','Bahan ajar PDF · Bank soal · Carousel':'Teaching PDFs · Question bank · Carousel','Animasi · Berbantuan AI · Dari akun 1':'Animation · AI-assisted · From account 1','Kutipan · Dari akun 1 · Baru':'Quotes · From account 1 · New','Kalau idenya dari saya, saya rancang dan arahkan sampai selesai. Kalau dari pihak lain, kita adu gagasan dulu, lalu kita jalankan bersama.':'If the idea is mine, I design it and direct it through to the end. If it comes from someone else, we debate it first, then take it forward together.','Terbuka untuk proyek dan konsultasi. Cek skill dan portofolio saya dulu.':'Open to projects and consulting. Check my skills and portfolio first.','Produser film tugas akhir DKV: memimpin kelompok dari rencana sampai hasil akhir.':'Producer of the DKV final-project film: led the group from planning to the finished result.','Pilih satu sisi dari tiap pasang. Sudut, warna, huruf, sampai panjang teks ikut berubah.':'Pick one side from each pair. Corners, color, type, even text length change with it.','Satu materi inti, tiga bentuk, tiga cara belajar.':'One core lesson, three forms, three ways to learn.','SCIENTECHN adalah sistem produksi materi belajar yang saya rancang dan jalankan. Materi dari satu akun diolah menjadi animasi dan kutipan, supaya sampai ke pembelajar dengan kebiasaan yang berbeda.':'SCIENTECHN is a learning-material production system that I design and run. Material from one account is reworked into animation and quotes, so it reaches learners with different habits.','Akun utama yang sudah saya jalani: bahan ajar PDF, bank soal sekitar 150 butir, dan konten carousel. Untuk pembelajar mandiri yang ingin isi mendalam.':'The main account I have been running: teaching PDFs, a question bank of about 150 items, and carousel posts. For self-directed learners who want depth.','Animasi edukasi berbantuan AI yang mengolah isi akun 1 menjadi tontonan menarik, untuk yang suka belajar lewat visual.':'AI-assisted educational animation that turns the content of account 1 into something engaging to watch, for people who like learning visually.','Kutipan pendek yang enak dibagikan, bersumber dari akun 1, untuk yang suka kata-kata singkat. Baru dimulai.':'Short quotes that are easy to share, drawn from account 1, for people who like short words. Just getting started.','Rutin 20 minggu':'20 weeks running','±90 konten':'~90 posts','3 akun':'3 accounts','Bahan ajar PDF':'Teaching PDFs','Bank soal':'Question bank','Carousel':'Carousel','Berbantuan AI':'AI-assisted','Dari akun 1':'From account 1','Baru':'New','Mau lihat lebih jauh dulu?':'Want to see more first?','Cek Skill':'See Skills','Sudah cocok? Hubungi saya':'Already convinced? Get in touch','EKOSISTEM BELAJAR':'LEARNING ECOSYSTEM','Ketuk satu akun':'Tap an account','Akun 1':'Account 1','Akun 2':'Account 2','Akun 3':'Account 3','Materi':'Lessons','Animasi':'Animation','Kutipan':'Quotes','← akun 1':'← acct 1','sumber':'source','Satu materi inti diolah menjadi tiga bentuk, untuk tiga cara belajar yang berbeda.':'One core lesson, reworked into three forms for three ways of learning.','Bahan ajar PDF, bank soal sekitar 150 butir, dan puluhan konten edukasi. Untuk pembelajar mandiri yang ingin isi mendalam.':'Teaching PDFs, a question bank of about 150 items, and dozens of educational posts. For self-directed learners who want depth.','Animasi edukasi berbantuan AI yang mengolah isi akun 1 menjadi tontonan yang menarik.':'AI-assisted educational animation that turns the content of account 1 into something engaging to watch.','Kutipan pendek yang enak dibagikan, juga bersumber dari akun 1. Baru dimulai.':'Short quotes that are easy to share, also drawn from account 1. Just getting started.','SOROTAN':'HIGHLIGHTS','Produser film':'Film producer','Film tugas akhir DKV':'DKV final-project film','Informasi menyusul':'Details coming soon','Ketuk untuk mencoba':'Tap to try','Sudut membulat, jarak lebih lega, gerak melambat.':'Rounder corners, more space, slower motion.','Kontras naik, judul tebal huruf besar, sudut tajam.':'Higher contrast, bold uppercase headings, sharper corners.','Keterangan dipangkas jadi dua baris, hanya intinya.':'Descriptions trimmed to two lines, just the essentials.','Teks tampil utuh, tiap kartu berlabel ukuran aslinya.':'Full text shown, each card labeled with its real size.','Judul miring berseri, kartu agak miring, warna lebih hidup.':'Serif italic headings, slightly tilted cards, livelier color.','Judul huruf mono, sudut dirapikan, kisi blueprint muncul.':'Monospaced headings, tidier corners, a blueprint grid appears.','Alur dan tampilan yang rapi, dengan keputusan yang diambil secara tegas.':'Clean flow and layout, with decisions made decisively.','Menyesuaikan kedalaman: ringkas untuk keputusan cepat, mendalam untuk hal yang penting.':'Adjusting depth to the need: concise for quick decisions, in-depth for what matters.','Eksplorasi kreatif yang bebas, dipadukan dengan ketelitian teknis yang dapat diuji.':'Free creative exploration, paired with technical precision that can be tested.','Tenang rapi':'Calm and tidy','Berani tegas':'Bold and firm','Ringkas langsung':'Brief and direct','Keterangan panjang dipangkas jadi dua baris. Hanya intinya yang tampil.':'Long descriptions are trimmed to two lines. Only the essence shows.','Detail mendalam':'Deep detail','Semua keterangan tampil utuh, dan setiap kartu diberi label ukuran aslinya.':'Every description shows in full, and each card is labeled with its real size.','Kreatif bebas':'Creative and free','Judul berganti huruf miring berseri, kartu sedikit miring, dan warna lebih hidup.':'Headings switch to serif italics, cards tilt slightly, and colors come alive.','Teknis presisi':'Technical and precise','Judul berganti huruf mono, sudut dirapikan, dan kisi blueprint muncul di latar.':'Headings switch to monospace, corners tighten, and a blueprint grid appears behind.',
+    'Dulu':'Before','Sekarang':'Now','Jenjang menengah pertama':'Junior high school','Desain Visual':'Visual Design','Tentang':'About','CERITA':'STORY','PENGALAMAN':'EXPERIENCE','Situs yang lagi kamu buka ini bikinan sendiri.':'This site you are looking at, I built myself.','Desain Komunikasi Visual':'Visual Communication Design','Lihat perjalanan lengkap':'See the full journey','Lulus 2027':'Graduating 2027','Kreatif':'Creative','<span>Desainer</span><span>Grafis</span>':'<span>Graphic</span><span>Designer</span>','<span>Editor</span><span>Video</span>':'<span>Video</span><span>Editor</span>','<span>Analis</span><span>Data</span>':'<span>Data</span><span>Analyst</span>','<span>Mahir</span><span>Office</span>':'<span>Office</span><span>Expert</span>',
     'Siswa DKV dari Singaraja yang suka merancang tampilan, lalu menulis kodenya sendiri. Masih belajar, masih sering salah, tapi tiap minggu selalu ada yang baru dibuat.':'A DKV student from Singaraja who likes designing the look and then writing the code himself. Still learning, still making mistakes, but something new gets built every week.',
     'Siswa DKV yang suka ngoding. Web ini aku bikin sendiri.':'A DKV student who likes coding. I built this site myself.',
     'Unduh CV (PDF)':'Download CV (PDF)',
@@ -384,28 +385,28 @@ var I18N = (function(){
     'Lanjut ke pengalaman ↓':'On to my experience ↓',
     'Pengalaman':'Experience',
     'Perjalanan singkat saya di desain dan web.':'A short look at my path in design and web.',
-    '2026 sampai sekarang':'2026 to present','2025 sampai sekarang':'2025 to present',
+    '2026 sampai sekarang':'2026 to present','Saat ini':'Now',
     'Berlangsung':'Ongoing',
     'Mengerjakan Web CV Ini':'Working on This CV Site',
     'Mengerjakan web CV ini sedikit demi sedikit sambil belajar menyusun kode.':'Working on this CV site bit by bit while learning how to structure code.',
     'Memecah web jadi beberapa bagian: Hero, CV, Skill, Portofolio, dan seterusnya.':'Split the site into sections: Hero, CV, Skills, Portfolio, and so on.',
-    'Bikin fitur sticky note: form, penyimpanan, dan dinding notenya.':'Built the sticky note feature: form, storage, and the note wall.',
+    'Membuat fitur sticky note: formulir dan dinding catatan.':'Built a sticky note feature: a form and a notes wall.',
     'Mendalami desain komunikasi visual: tipografi, layout, identitas visual. Sekaligus mengembangkan sisi teknis secara mandiri di luar jam sekolah.':'Going deeper into visual communication design: typography, layout, visual identity. While independently developing the technical side outside school hours.',
     'Menyelesaikan tugas identitas visual (logo, tipografi, layout) untuk beberapa proyek kelas DKV.':'Completed visual identity assignments (logo, typography, layout) for several DKV class projects.',
-    'Mulai Membangun Web CV Personal':'Started Building a Personal CV Site',
-    'Pertama kali serius masuk ke dunia web: HTML, CSS, JS dari nol.':'First time seriously entering the web world: HTML, CSS, JS from scratch.',
+    'Mulai Membuat Web CV Personal':'Started Making a Personal Web CV',
+    'Pertama kali serius masuk ke dunia web: belajar HTML, CSS, dan JS.':'First serious step into the web: learning HTML, CSS, and JS.',
     'Belajar struktur HTML semantik dan dasar CSS layout lewat coba-coba proyek kecil berulang.':'Learned semantic HTML structure and CSS layout basics through repeated small experiments.',
     'Mulai Belajar Desain':'Started Learning Design',
     'Mulai eksplorasi Adobe Suite. Mulai suka bikin visual.':'Started exploring Adobe Suite. Started to enjoy making visuals.',
-    'Menyelesaikan 3 proyek poster kelas pakai Photoshop dan Illustrator dari nol.':'Finished 3 class poster projects with Photoshop and Illustrator from scratch.',
+    'Menyelesaikan 3 proyek poster kelas dengan Photoshop dan Illustrator.':'Finished 3 class poster projects with Photoshop and Illustrator.',
     'Kenali Lebih Jauh':'Get to Know Me More',
     'Analisis':'Analysis','Tulisan':'Writing',
     'Analisis &amp; Hipotesis':'Analysis &amp; Hypotheses',
-    'PDF analisis dan catatan belajar. Belum ada isi.':'PDFs of analyses and study notes. Nothing here yet.',
+    'Belum ada yang dipublikasikan. PDF analisis dan catatan belajar akan ditambahkan di sini.':'Nothing published yet. Analysis PDFs and study notes will be added here.',
     'Dunia Game':'Gaming World',
-    'ID game dan hal-hal seputar game. Belum diisi.':'My game IDs and game-related stuff. Not filled in yet.',
+    'Belum ada yang dipublikasikan. ID game dan hal-hal seputar game akan ditambahkan di sini.':'Nothing published yet. Game IDs and game-related things will be added here.',
     'Pikiran &amp; Tulisan':'Thoughts &amp; Writing',
-    'Tulisan pribadi. Belum ada.':'Personal writing. Nothing yet.',
+    'Belum ada yang dipublikasikan. Tulisan pribadi akan ditambahkan di sini.':'Nothing published yet. Personal writing will be added here.',
     'JEJAK PENGUNJUNG':'VISITOR NOTES',
     'Portfolionya keren banget 🔥':'Your portfolio is amazing 🔥',
     'Hybrid DKV × teknik, rare combo':'Hybrid DKV × engineering, rare combo',
@@ -427,7 +428,7 @@ var I18N = (function(){
   function get(){ return lang; }
 
   function register(){
-    var skip = '.meta-panel,#skillTek,#skillKre,#skillOverview';
+    var skip = '.meta-panel,#skillList,#skillOverview';
     document.querySelectorAll('body *').forEach(function(el){
       if (['SCRIPT','STYLE','svg','path','circle','VIDEO'].indexOf(el.tagName) > -1 || el.closest('svg')) return;
       if (el.closest(skip)) return;
@@ -469,118 +470,107 @@ var I18N = (function(){
 
 
 var SkillCat = (function(){
-  var DATA = {
-    hard: {
-      title:'Hardskill',
-      overview:'Hardskill saya dibagi dua. <strong>Teknis</strong>: Microsoft Office dan perancangan web. <strong>Kreatif</strong>: Adobe, Canva, CapCut, dan CorelDRAW.',
-      tek:[
-        {name:'Microsoft Word',lvl:'Mahir',desc:'Dokumen profesional, laporan, dan penulisan terstruktur.',ex:['Laporan tugas sekolah dengan format akademik yang rapi.','Dokumen CV dan surat lamaran atau formal lainnya.']},
-        {name:'Microsoft Excel',lvl:'Mahir',desc:'Spreadsheet, analisis data, dan visualisasi angka.',ex:['Rekap dan hitung data kegiatan organisasi atau sekolah.','Anggaran sederhana untuk proyek kelas.']},
-        {name:'Microsoft PowerPoint',lvl:'Mahir',desc:'Presentasi profesional dan komunikasi visual terstruktur.',ex:['Slide presentasi untuk tugas kelompok dan individu.','Materi pitch ide atau konsep proyek.']},
-        {name:'UI/UX & Perancangan Web',lvl:'Menengah',desc:'Merancang alur dan tampilan web, lalu mengarahkan pembuatannya bersama AI.',ex:['Merancang konsep, alur, dan tampilan seluruh web CV ini.','Menguji hasilnya terus-menerus sampai nyaman dipakai di laptop dan HP.']}
-      ],
-      kre:[
-        {name:'Adobe Photoshop',lvl:'Menengah',desc:'Photo editing, compositing, dan manipulasi digital.',ex:['Retouching foto profil untuk brand personal dan materi Instagram.','Poster tugas kelas DKV, compositing elemen visual untuk presentasi.']},
-        {name:'Adobe Illustrator',lvl:'Menengah',desc:'Desain vektor, ilustrasi, dan identitas visual.',ex:['Logo dan ikon custom untuk proyek identitas visual sekolah.','Elemen grafis vektor yang dipakai di web CV ini.']},
-        {name:'CapCut',lvl:'Mahir',desc:'Video editing mobile dan konten kreatif.',ex:['Edit video pendek untuk Instagram dan TikTok pribadi.','Dokumentasi kegiatan sekolah jadi konten singkat.']},
-        {name:'Premiere Pro',lvl:'Menengah',desc:'Video editing profesional dan produksi konten.',ex:['Ikut menyunting video profil untuk keperluan sekolah.','Latihan color grading di waktu luang.']},
-        {name:'Canva',lvl:'Mahir',desc:'Desain grafis cepat dan presentasi visual.',ex:['Slide presentasi tugas kelompok dengan template konsisten.','Desain feed dan story Instagram pribadi.']},
-        {name:'CorelDRAW',lvl:'Menengah',desc:'Desain vektor dan layout publikasi cetak.',ex:['Layout materi cetak sekolah seperti banner dan pamflet.','Eksplorasi teknik vektor alternatif di luar Illustrator.']}
-      ]
-    },
-    soft: {
-      title:'Softskill',
-      overview:'Softskill saya juga dibagi dua. <strong>Teknis</strong>: cara berpikir dan menyelesaikan masalah. <strong>Kreatif</strong>: bekerja dengan orang lain dan menyampaikan ide.',
-      tek:[
-        {name:'Berpikir Kritis',lvl:'Mahir',desc:'Memikirkan masalah dulu sebelum bertindak.',ex:['Mempertimbangkan alasan di balik tiap pilihan desain, bukan cuma insting.','Membandingkan beberapa opsi dan saling menguji jawabannya sebelum memutuskan.']},
-        {name:'Analitis',lvl:'Mahir',desc:'Membaca data dan pola sebelum mengambil keputusan.',ex:['Merancang struktur Part-per-Part yang rapi dan mudah diperluas.','Riset referensi desain sebelum menerapkan pola visual baru.']},
-        {name:'Problem Solving',lvl:'Mahir',desc:'Mencari jalan keluar saat ada masalah.',ex:['Menemukan masalah di tampilan dan mengarahkan perbaikannya sampai tuntas.','Mencari pendekatan baru saat satu arah desain mentok.']},
-        {name:'Komunikasi',lvl:'Mahir',desc:'Menyampaikan ide dengan jelas.',ex:['Menjelaskan konsep desain ke guru dan teman dengan runtut.','Menyampaikan kebutuhan proyek dengan jelas saat kerja bareng AI.']}
-      ],
-      kre:[
-        {name:'Empati',lvl:'Mahir',desc:'Peka terhadap kebutuhan orang lain.',ex:['Menggali kebutuhan asli di balik permintaan desain sebelum eksekusi.','Peka terhadap dinamika tim saat kerja proyek bersama.']},
-        {name:'Kreativitas',lvl:'Mahir',desc:'Mencari ide dan cara baru.',ex:['Merancang konsep dan tampilan web CV ini.','Mencari pendekatan berbeda saat mengerjakan tugas kreatif sekolah.']},
-        {name:'Kolaborasi',lvl:'Mahir',desc:'Kerja bareng dan bagi tugas dengan jelas.',ex:['Berbagi peran desain dan eksekusi di tugas kelompok DKV.','Membangun web CV ini secara iteratif bareng AI, Part demi Part.']},
-        {name:'Storytelling',lvl:'Menengah',desc:'Menyampaikan pesan lewat cerita.',ex:['Menyusun urutan isi web CV ini dari intro sampai kontak.','Menulis caption yang punya nada dan pesan, bukan cuma deskripsi.']}
-      ]
-    }
+  var L = WAHYU_LOGOS;
+  var GROUPS = [
+    { id:'doc', cls:'sk-c-doc', n:'Produktivitas', n2:'Office',
+      icons:[[L.m365,'Microsoft 365',22],[L.gw,'Google Workspace',17]],
+      out:'Menyusun laporan, data, dan slide di ekosistem Microsoft dan Google.',
+      chips:['Word','Excel','PowerPoint','Google Workspace','Notion'],
+      ex:'Rekap dan hitung data kegiatan organisasi atau sekolah.' },
+    { id:'vis', cls:'sk-c-vis', n:'Desain',
+      icons:[[L.canva,'Canva'],[L.ibispaint,'ibisPaint']],
+      out:'Membuat logo, poster, layout cetak, dan mengolah foto.',
+      chips:['Photoshop','Illustrator','CorelDRAW','Canva','ibisPaint'],
+      ex:'Logo dan ikon custom untuk proyek identitas visual sekolah.' },
+    { id:'vid', cls:'sk-c-vid', n:'Video',
+      icons:[[L.capcut,'CapCut'],[L.tiktok,'TikTok Studio']],
+      out:'Memotong video pendek dan dokumentasi kegiatan.',
+      chips:['CapCut','Premiere Pro','TikTok Studio'],
+      ex:'Dokumentasi kegiatan sekolah jadi konten singkat.' },
+    { id:'web', cls:'sk-c-web', n:'Web', icons:[[L.github,'GitHub']], txt:'&lt;/&gt;',
+      out:'Merancang alur dan tampilan situs, lalu mengarahkan pembuatannya bersama AI.',
+      chips:['UI/UX','HTML','CSS','GitHub'],
+      ex:'Merancang konsep, alur, dan tampilan seluruh web CV ini.' }
+  ];
+  var EN = {
+    doc: { n:'Productivity', n2:'Office', out:'Putting together reports, data, and slides across the Microsoft and Google ecosystems.', ex:'Recapping and calculating organization or school activity data.' },
+    vis: { n:'Design', out:'Making logos, posters, and print layouts, and editing photos.', ex:'Custom logos and icons for school visual identity projects.' },
+    vid: { n:'Video', out:'Cutting short videos and event documentation.', ex:'Turning school activity footage into short content.' },
+    web: { n:'Web', out:'Designing the flow and look of a site, then directing its build together with AI.', ex:'Designing the concept, flow, and look of this entire CV site.' }
   };
+  var OV = { id:'Yang bisa saya kerjakan, bukan sekadar daftar aplikasi.', en:'What I can make, not just a list of apps.' };
+  var SOFT = [
+    { k:'Pikir', s:'Memikirkan masalah dulu, lalu mengerjakannya.',
+      d:'Memperhitungkan alasan di balik tiap pilihan desain, dan meriset referensi sebelum memakai pola visual baru.' },
+    { k:'Cari', s:'Mencari arah lain ketika satu jalan buntu.',
+      d:'Menemukan masalah di tampilan, lalu mengarahkan perbaikannya sampai tuntas.' },
+    { k:'Jelaskan', s:'Menjelaskan ide rumit sampai mudah diikuti.',
+      d:'Menjelaskan konsep desain ke guru dan teman dengan runtut.' },
+    { k:'Gali', s:'Menggali kebutuhan sebenarnya sebelum mulai.',
+      d:'Menggali kebutuhan di balik permintaan desain sebelum mengerjakannya, dan berbagi peran dengan jelas di tugas kelompok DKV.' },
+    { k:'Jujur', s:'Berterus terang soal yang belum dikuasai.',
+      d:'Mengakui hal yang belum dikuasai dan meminta masukan, bukan menutupinya.' },
+    { k:'Hargai', s:'Menghargai waktu dan karya orang lain.',
+      d:'Menghargai waktu, pendapat, dan karya orang lain, termasuk menyebut sumber dan memberi kredit.' }
+  ];
+  var SOFT_EN = [
+    { k:'Think', s:'Thinking the problem through before building.',
+      d:'Weighing the reasoning behind each design choice, and researching references before trying a new visual pattern.' },
+    { k:'Pivot', s:'Trying another direction when one hits a wall.',
+      d:'Spotting problems in the layout, then steering the fix through to the end.' },
+    { k:'Explain', s:'Explaining complex ideas until they click.',
+      d:'Walking teachers and classmates through a design concept in a clear order.' },
+    { k:'Uncover', s:'Finding out what is actually needed first.',
+      d:'Digging into what lies behind a design request before starting, and splitting roles clearly in DKV group assignments.' },
+    { k:'Honest', s:'Being upfront about what I have yet to learn.',
+      d:'Admitting what I have not mastered and asking for feedback instead of hiding it.' },
+    { k:'Respect', s:'Respecting other people\'s time and work.',
+      d:'Respecting other people\'s time, opinions, and work, including crediting sources.' }
+  ];
+  var SOFT_HEAD = { id:'Softskill', en:'Soft skills' };
+  var SOFT_HUE = ['rose','amber','purple','teal','blue','orange'];
+  var FLOW_HUE = ['amber','orange','rose','purple'];
+  var FLOW_HEAD = { id:'Alur kerja', en:'Workflow' };
+  var FLOW = [
+    { w:'Rencana',  d:'Memecah ide jadi bagian-bagian kecil.' },
+    { w:'Eksekusi', d:'Mengerjakannya bagian demi bagian.' },
+    { w:'Uji',      d:'Mencoba hasilnya dan memperbaiki yang kurang.' },
+    { w:'Selesai',  d:'Merapikan sampai siap digunakan.' }
+  ];
+  var FLOW_EN = [
+    { w:'Plan',    d:'Breaking an idea into small parts.' },
+    { w:'Execute', d:'Working through it part by part.' },
+    { w:'Test',    d:'Trying the result and fixing what falls short.' },
+    { w:'Done',    d:'Polishing until it is ready to use.' }
+  ];
 
-  var SKILL_EN = {
-  'Microsoft Word':{d:'Professional documents, reports, and structured writing.',x:['School assignment reports in a clean academic format.','CV documents and application or other formal letters.']},
-  'Microsoft Excel':{d:'Spreadsheets, data analysis, and visualizing numbers.',x:['Recapping and calculating organization or school activity data.','Simple budgets for class projects.']},
-  'Microsoft PowerPoint':{d:'Professional presentations and structured visual communication.',x:['Presentation slides for group and individual assignments.','Pitch material for ideas or project concepts.']},
-  'UI/UX & Perancangan Web':{n:'UI/UX & Web Design',d:'Designing the flow and look of the web, then directing its build together with AI.',x:['Designing the concept, flow, and look of this entire CV site.','Testing the result repeatedly until it feels comfortable on laptop and phone.']},
-  'Adobe Photoshop':{d:'Photo editing, compositing, and digital manipulation.',x:['Retouching profile photos for personal branding and Instagram material.','DKV class assignment posters, compositing visual elements for presentations.']},
-  'Adobe Illustrator':{d:'Vector design, illustration, and visual identity.',x:['Custom logos and icons for school visual identity projects.','Vector graphic elements used in this CV site.']},
-  'CapCut':{d:'Mobile video editing and creative content.',x:['Editing short videos for personal Instagram and TikTok.','Turning school activity footage into short content.']},
-  'Premiere Pro':{d:'Professional video editing and content production.',x:['Co-editing a profile video for school purposes.','Practicing color grading in spare time.']},
-  'Canva':{d:'Quick graphic design and visual presentations.',x:['Group assignment slides with consistent templates.','Designing a personal Instagram feed and stories.']},
-  'CorelDRAW':{d:'Vector design and print publication layout.',x:['Laying out school print materials such as banners and pamphlets.','Exploring vector techniques outside Illustrator.']},
-  'Berpikir Kritis':{n:'Critical Thinking',d:'Thinking a problem through before acting.',x:['Weighing the reasoning behind each design choice, not just instinct.','Comparing several options and cross-checking the answers before deciding.']},
-  'Analitis':{n:'Analytical',d:'Reading data and patterns before making decisions.',x:['Designing a Part-by-Part structure that is clean and easy to extend.','Researching design references before applying a new visual pattern.']},
-  'Problem Solving':{d:'Finding a way out when something goes wrong.',x:['Spotting problems in the interface and directing the fix until it is resolved.','Finding a new approach when one design direction stalls.']},
-  'Komunikasi':{n:'Communication',d:'Explaining ideas clearly.',x:['Explaining design concepts to teachers and peers in a clear order.','Stating project needs clearly when working with AI.']},
-  'Empati':{n:'Empathy',d:'Being sensitive to what other people need.',x:['Digging into the real need behind a design request before executing.','Staying attuned to team dynamics during group projects.']},
-  'Kreativitas':{n:'Creativity',d:'Coming up with new ideas and approaches.',x:['Designing the concept and look of this CV site.','Finding different approaches to creative school assignments.']},
-  'Kolaborasi':{n:'Collaboration',d:'Working together and dividing tasks clearly.',x:['Sharing design and execution roles in DKV group assignments.','Building this CV site iteratively with AI, Part by Part.']},
-  'Storytelling':{d:'Getting a message across through story.',x:['Ordering the content of this CV site from intro to contact.','Writing captions with tone and message, not just description.']}
-};
-  var OVERVIEW_EN = {
-    hard:'My hard skills split into two. <strong>Technical</strong>: Microsoft Office and web design. <strong>Creative</strong>: Adobe, Canva, CapCut, and CorelDRAW.',
-    soft:'My soft skills split into two as well. <strong>Technical</strong>: how I think and solve problems. <strong>Creative</strong>: working with others and getting ideas across.'
-  };
-  var LVL_EN = { 'Mahir':'Proficient', 'Menengah':'Intermediate' };
-  var GRP = { id:{tek:'TEKNIS',kre:'KREATIF'}, en:{tek:'TECHNICAL',kre:'CREATIVE'} };
-  var curCat = 'hard';
+  function tile(ic){ return ic[2] ? '<span class="sk-tile sk-tile-w"><img src="'+ic[0]+'" alt="'+ic[1]+'" style="height:'+ic[2]+'px" decoding="async"></span>' : '<span class="sk-tile"><img src="'+ic[0]+'" alt="'+ic[1]+'" width="26" height="26" decoding="async"></span>'; }
 
-  function rowHTML(item, idx){
+  function render(){
     var en = I18N.get() === 'en';
-    var tr = en ? SKILL_EN[item.name] : null;
-    var name = tr && tr.n ? tr.n : item.name;
-    var desc = tr ? tr.d : item.desc;
-    var ex = tr ? tr.x : item.ex;
-    var lvl = en ? LVL_EN[item.lvl] : item.lvl;
-    var n = String(idx+1).padStart(2,'0');
-    return '<div class="skill-row">'+
-      '<div class="skill-row-head" onclick="SkillCat.toggle(this)">'+
-        '<span class="skill-row-num">'+n+'</span>'+
-        '<span class="skill-row-name">'+name+'</span>'+
-        '<span class="skill-row-lvl"><b>'+lvl+'</b></span>'+
-        '<span class="skill-row-plus">+</span>'+
-      '</div>'+
-      '<div class="skill-row-body"><div class="skill-row-body-in">'+desc+
-        '<ul class="dot-list">'+ex.map(function(e){ return '<li>'+e+'</li>'; }).join('')+'</ul>'+
-      '</div></div>'+
-    '</div>';
+    document.getElementById('skillOverview').textContent = en ? OV.en : OV.id;
+    document.getElementById('skillList').innerHTML = '<div class="sk-grid">' + GROUPS.map(function(g, gi){
+      var t = en ? EN[g.id] : g;
+      var icons = (g.icons || []).map(tile).join('') + (g.txt ? '<span class="sk-tile" aria-hidden="true">'+g.txt+'</span>' : '');
+      return '<div class="sk-card '+g.cls+'" style="--i:'+gi+'">'+
+        '<div class="sk-top"><div class="sk-icons">'+icons+'</div></div>'+
+        (t.n2 ? '<h3 class="sk-big sk-big2"><span class="sk-w1"><b class="sk-pro">'+t.n.slice(0,3)+'</b>'+t.n.slice(3)+'</span><span class="sk-w2">'+t.n2+'</span></h3>' : '<h3 class="sk-big">'+t.n+'</h3>')+
+        '<p class="sk-out">'+t.out+'</p>'+
+        '<div class="sk-chips">'+g.chips.map(function(c){ return '<span class="sk-chip">'+c+'</span>'; }).join('')+'</div>'+
+        '<p class="sk-ex">'+t.ex+'</p>'+
+      '</div>';
+    }).join('') + '</div>' +
+      '<div class="sf-outer"><h3 class="sf-head">'+(en ? SOFT_HEAD.en : SOFT_HEAD.id)+'</h3><div class="sf-wrap">' +
+      '<div class="sf-grid">' + (en ? SOFT_EN : SOFT).map(function(x, i){ return '<div class="sf h-'+SOFT_HUE[i]+'" style="--i:'+(i+4)+'" title="'+x.d+'"><span class="sf-k">'+x.k+'</span><p class="sf-s">'+x.s+'</p></div>'; }).join('') + '</div>' +
+      '</div></div>' +
+      '<div class="fl-wrap"><h3 class="fl-head">'+(en ? FLOW_HEAD.en : FLOW_HEAD.id)+'</h3><div class="fl-grid">' +
+      (en ? FLOW_EN : FLOW).map(function(f, i){
+        return '<div class="fl h-'+FLOW_HUE[i]+'" style="--i:'+(i+10)+'"><span class="fl-n">'+(i+1)+'</span><h4 class="fl-w">'+f.w+'</h4><p class="fl-d">'+f.d+'</p></div>';
+      }).join('') + '</div></div>';
   }
 
-  function render(cat){
-    curCat = cat;
-    var lang = I18N.get(), d = DATA[cat];
-    document.getElementById('skillOverview').innerHTML = lang === 'en' ? OVERVIEW_EN[cat] : d.overview;
-    document.getElementById('skillTek').innerHTML = '<p class="skill-group-lbl">'+GRP[lang].tek+'</p>' + d.tek.map(rowHTML).join('');
-    document.getElementById('skillKre').innerHTML = '<p class="skill-group-lbl">'+GRP[lang].kre+'</p>' + d.kre.map(rowHTML).join('');
-  }
-
-  function rerender(){ render(curCat); }
-
-  function toggle(headEl){
-    var row = headEl.closest('.skill-row');
-    var wasOpen = row.classList.contains('open');
-    row.parentElement.querySelectorAll('.skill-row.open').forEach(function(r){ r.classList.remove('open'); });
-    if (!wasOpen) row.classList.add('open');
-  }
-
-  function set(cat, btn){
-    document.querySelectorAll('#skillTabs button').forEach(function(b){ b.classList.remove('active'); });
-    btn.classList.add('active');
-    render(cat);
-  }
-
-  render('hard');
-  return { set: set, toggle: toggle, rerender: rerender };
-
+  render();
+  return { rerender: render };
 })();
 
 var PE = (function(){
@@ -752,8 +742,8 @@ var Orb = (function(){
     var el = document.getElementById(id); if (!el) return;
     if (document.documentElement.classList.contains('lock') && window.IntroSkip) {
       window.IntroSkip();
-      setTimeout(function(){ el.scrollIntoView({ behavior:'smooth' }); }, 900);
-    } else { el.scrollIntoView({ behavior:'smooth' }); }
+      setTimeout(function(){ if (window.Glide) Glide.to(el); else el.scrollIntoView({ behavior:'smooth' }); }, 900);
+    } else if (window.Glide) { Glide.to(el); } else { el.scrollIntoView({ behavior:'smooth' }); }
   }
 
   orb.addEventListener('pointerdown', function(e){
@@ -791,8 +781,8 @@ var Orb = (function(){
     var k = e.key, used = true;
     if (k === 'ArrowLeft') st.side = 'left';
     else if (k === 'ArrowRight') st.side = 'right';
-    else if (k === 'ArrowUp') st.y = clampY(st.y - 40);
-    else if (k === 'ArrowDown') st.y = clampY(st.y + 40);
+    else if (k === 'ArrowUp' && e.shiftKey) st.y = clampY(st.y - 40);     // tanpa Shift, panah atas/bawah tetap menggulir halaman (orb tetap fokus setelah diklik)
+    else if (k === 'ArrowDown' && e.shiftKey) st.y = clampY(st.y + 40);
     else used = false;
     if (used) { e.preventDefault(); if (open) setOpen(false); place(); save(); }
   });
@@ -943,10 +933,11 @@ I18N.init();
   window.addEventListener('scroll', function(){ sl.classList.add('on'); clearTimeout(idle); idle = setTimeout(function(){ sl.classList.remove('on'); }, 900); tick(); }, {passive:true});
   window.addEventListener('resize', tick); window.addEventListener('load', tick); tick();
   th.addEventListener('pointerdown', function(e){ drag = {y:e.clientY, s:window.scrollY}; th.setPointerCapture(e.pointerId); sl.classList.add('drag'); e.preventDefault(); });
-  th.addEventListener('pointermove', function(e){ if (!drag) return; window.scrollTo({top: drag.s + (e.clientY - drag.y) * max() / Math.max(1, sl.clientHeight - th.offsetHeight), behavior:'instant'}); });
+  th.addEventListener('pointermove', function(e){ if (!drag) return; if (e.pointerType === 'mouse' && !(e.buttons & 1)) { end(); return; }   // tombol tidak ditekan: drag dibatalkan, gerak kursor tidak boleh menggulir
+    window.scrollTo({top: drag.s + (e.clientY - drag.y) * max() / Math.max(1, sl.clientHeight - th.offsetHeight), behavior:'instant'}); });
   function end(){ drag = null; sl.classList.remove('drag'); }
-  th.addEventListener('pointerup', end); th.addEventListener('pointercancel', end);
-  sl.addEventListener('pointerdown', function(e){ if (e.target !== sl) return; var r = sl.getBoundingClientRect(); window.scrollTo({top: (e.clientY - r.top) / r.height * max(), behavior:'smooth'}); });
+  th.addEventListener('pointerup', end); th.addEventListener('pointercancel', end); th.addEventListener('lostpointercapture', end); window.addEventListener('blur', end);
+  sl.addEventListener('pointerdown', function(e){ if (e.target !== sl) return; var r = sl.getBoundingClientRect(); var ty = (e.clientY - r.top) / r.height * max(); if (window.Glide) Glide.toY(ty); else window.scrollTo({top: ty, behavior:'smooth'}); });
 })();
 
 /* Tentang: karya unggulan. Tiap poin bisa diketuk untuk membuka buktinya. Semua angka dibaca langsung dari halaman ini (tidak dikarang) */
@@ -980,25 +971,7 @@ window.AP = (function(){
     });
     return sents ? (words / sents).toFixed(1).replace('.', en() ? '.' : ',') : '—';
   }
-  function details(){
-    var e = en(), s = cssStats(), nodes = document.getElementsByTagName('*').length, secs = document.querySelectorAll('section').length, L = loadText();
-    var d = [
-      e ? 'rounder corners · more space · slower motion' : 'sudut lebih bulat · jarak lebih lega · gerak lebih lambat',
-      e ? 'higher contrast · bold headings · sharper corners' : 'kontras lebih tinggi · judul tebal · sudut lebih tegas',
-      e ? 'long text trimmed to two lines' : 'teks panjang dipangkas jadi dua baris',
-      e ? secs + ' sections · ' + nodes + ' elements · ' + s.kf + ' animations · ready in ' + L + ' · mode ' + mode()
-        : secs + ' bagian · ' + nodes + ' elemen · ' + s.kf + ' animasi · siap ' + L + ' · mode ' + mode(),
-      e ? 'serif italic headings · tilted cards · livelier color' : 'judul huruf miring berseri · kartu sedikit miring · warna lebih hidup',
-      e ? 'monospaced headings · tight corners · blueprint grid' : 'judul huruf mono · sudut rapat · kisi blueprint'
-    ];
-    d.forEach(function(txt, i){ var el = document.getElementById('ap' + (i + 1)); if (el) el.textContent = txt; });
-  }
-  function label(){
-    document.querySelectorAll(SEL).forEach(function(el){
-      var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-      el.setAttribute('data-dim', Math.round(r.width) + ' × ' + Math.round(r.height) + ' · r' + (parseInt(cs.borderTopLeftRadius, 10) || 0) + ' · p' + (parseInt(cs.paddingLeft, 10) || 0));
-    });
-  }
+  function label(){ /* dimatikan atas permintaan Wahyu: mode 04 tidak menampilkan angka ukuran (px) */ }
   function clearLabels(){ document.querySelectorAll('[data-dim]').forEach(function(el){ el.removeAttribute('data-dim'); }); }
   function applyBody(){
     var b = document.body, any = false;
@@ -1009,73 +982,65 @@ window.AP = (function(){
     b.classList.toggle('m-any', any);
     if (st[2] === 2) setTimeout(label, 140); else clearLabels();   // label ukuran dibaca setelah gaya baru terpasang
   }
-  function slotFor(li){
-    var rows = document.querySelectorAll('.ap-row'), i = Array.prototype.indexOf.call(rows, li);
-    return { slot: document.querySelectorAll('.ap-slot')[Math.floor(i / 2)], side: i % 2 };
+  /* SEKAT: selalu terbuka. Tiap pasang punya satu sekat yang langsung berisi deskripsi.
+     Bawaan (versi ketujuh): kalimat yang membawa kedua sisi pasangannya. Memilih satu sisi mengganti isinya dengan sisi itu; mengetuk lagi mengembalikan ke bawaan. */
+  var PX = { 0: '50%', 1: '25%', 2: '75%' };   // posisi segitiga: tengah = bawaan (dua-duanya), kiri/kanan = sisi terpilih
+  function slotEl(p){ return document.querySelectorAll('.ap-slot')[p - 1]; }
+  function rowEl(p, side){ return document.querySelectorAll('.ap-row')[(p - 1) * 2 + (side === 1 ? 0 : 1)]; }
+  function textFor(p, side){
+    if (!side) { var d = slotEl(p) && slotEl(p).querySelector('.ap-def'); return d ? d.textContent.trim() : ''; }
+    var li = rowEl(p, side), x = li && li.querySelector('.ap-d'); return x ? x.textContent.trim() : '';
   }
-  function fillSlot(li, animate){
-    var s = slotFor(li), slot = s.slot; if (!slot) return;
-    var body = slot.querySelector('.ap-slot-body'), cs = getComputedStyle(li);
-    function put(){
-      body.querySelector('.ap-view-t').textContent = li.querySelector('b').textContent;
-      body.querySelector('.ap-view-d').textContent = li.querySelector('.ap-d').textContent;
-      body.querySelector('.ap-detail').textContent = li.querySelector('.ap-proof .ap-detail').textContent;
-      body.classList.remove('fade');
-    }
-    slot.style.setProperty('--g1', cs.getPropertyValue('--g1')); slot.style.setProperty('--g2', cs.getPropertyValue('--g2'));
-    slot.style.setProperty('--px', s.side ? '75%' : '25%');   // posisi segitiga dan titik awal garis (bergeser halus lewat transisi)
-    slot.classList.add('open'); slot.setAttribute('aria-hidden', 'false');
+  function fillSlot(p, animate){
+    var slot = slotEl(p); if (!slot) return;
+    var side = st[p], body = slot.querySelector('.ap-slot-body'), view = body.querySelector('.ap-view-d'), li = side ? rowEl(p, side) : null;
+    if (li) { var cs = getComputedStyle(li); slot.style.setProperty('--g1', cs.getPropertyValue('--g1')); slot.style.setProperty('--g2', cs.getPropertyValue('--g2')); }
+    slot.style.setProperty('--px', PX[side]);
+    slot.classList.toggle('open', !!side);   // open = garis berwarna menyala (ada sisi terpilih)
+    function put(){ view.textContent = textFor(p, side); body.classList.remove('fade'); }
     clearTimeout(slot._ft);
-    if (animate) { body.classList.add('fade'); slot._ft = setTimeout(put, 150); } else put();   // ganti isi dengan crossfade, tinggi tidak berubah
+    if (animate) { body.classList.add('fade'); slot._ft = setTimeout(put, 150); } else put();   // crossfade, tinggi tetap
   }
-  function closeSlots(except){
-    Array.prototype.forEach.call(document.querySelectorAll('.ap-slot.open'), function(sl){ if (sl !== except) { sl.classList.remove('open'); sl.setAttribute('aria-hidden', 'true'); } });
-  }
+  function fillAll(animate){ [1, 2, 3].forEach(function(p){ fillSlot(p, animate); }); }
   function equalize(){
-    // semua kotak penjelasan memakai tinggi yang sama: diukur dari keterangan terpanjang pada lebar saat ini
-    var body = document.querySelector('.ap-slot-body'), rows = document.querySelectorAll('.ap-row'); if (!body || !rows.length) return;
+    // semua sekat memakai tinggi yang sama: diukur dari kalimat terpanjang (3 bawaan + 6 sisi) pada lebar saat ini
+    var body = document.querySelector('.ap-slot-body'); if (!body) return;
     var holder = body.parentNode, w = holder.clientWidth; if (!w) return;
-    details();
     var m = body.cloneNode(true); m.removeAttribute('style'); m.className = 'ap-slot-body';
-    m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;width:' + w + 'px;min-height:0;margin:0';
+    m.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;width:' + w + 'px;height:auto;min-height:0;margin:0';   // height:auto: tanpa ini ukuran lama (--sh) ikut terukur
     holder.appendChild(m);
-    var max = 0;
-    rows.forEach(function(li){
-      m.querySelector('.ap-view-t').textContent = li.querySelector('b').textContent;
-      m.querySelector('.ap-view-d').textContent = li.querySelector('.ap-d').textContent;
-      m.querySelector('.ap-detail').textContent = li.querySelector('.ap-proof .ap-detail').textContent;
-      max = Math.max(max, m.offsetHeight);
-    });
+    var v = m.querySelector('.ap-view-d'), max = 0;
+    [1, 2, 3].forEach(function(p){ [0, 1, 2].forEach(function(s){ v.textContent = textFor(p, s); max = Math.max(max, m.offsetHeight); }); });
     holder.removeChild(m);
     document.querySelector('.ap-rows').style.setProperty('--sh', max + 'px');
   }
+  function mark(p, side){
+    [rowEl(p, 1), rowEl(p, 2)].forEach(function(r){
+      var on = r.getAttribute('data-i') === String((p - 1) * 2 + side);
+      r.classList.toggle('open', on); var q = r.querySelector('.ap-q'); q.setAttribute('aria-pressed', String(on)); q.setAttribute('aria-expanded', String(on));
+    });
+  }
   function toggle(btn){
-    // tiga pasang saklar. Satu pilihan per pasang; ketiganya bisa ditumpuk. Sekat di bawah baris pasangannya memanjang dan menjelaskan.
+    // tiga pasang saklar. Satu pilihan per pasang; ketiganya bisa ditumpuk. Sekat pasangannya mengikuti pilihan.
     if (!document.querySelector('.ap-rows').style.getPropertyValue('--sh')) equalize();   // pastikan tinggi seragam sudah terukur
     var li = btn.closest('.ap-row'), i = +li.getAttribute('data-i'), p = Math.ceil(i / 2), side = i % 2 ? 1 : 2;
-    var rows = document.querySelectorAll('.ap-row'), slot = document.querySelectorAll('.ap-slot')[p - 1], wasOpen = slot.classList.contains('open');
-    [rows[(p - 1) * 2], rows[(p - 1) * 2 + 1]].forEach(function(r){
-      r.classList.remove('open'); var q = r.querySelector('.ap-q'); q.setAttribute('aria-pressed', 'false'); q.setAttribute('aria-expanded', 'false');
-    });
-    if (st[p] === side) { st[p] = 0; slot.classList.remove('open'); slot.setAttribute('aria-hidden', 'true'); }
-    else {
-      st[p] = side; li.classList.add('open'); btn.setAttribute('aria-pressed', 'true'); btn.setAttribute('aria-expanded', 'true');
-      details(); fillSlot(li, wasOpen);
-      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }   // getaran halus di HP
-    }
+    st[p] = (st[p] === side) ? 0 : side;
+    mark(p, st[p]); fillSlot(p, true);
+    if (st[p] && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }   // getaran halus di HP
     applyBody();
   }
   function reset(){
     st = { 1: 0, 2: 0, 3: 0 };
-    document.querySelectorAll('.ap-row.open').forEach(function(r){ r.classList.remove('open'); var q = r.querySelector('.ap-q'); q.setAttribute('aria-pressed', 'false'); q.setAttribute('aria-expanded', 'false'); });
-    closeSlots(null); applyBody();
+    [1, 2, 3].forEach(function(p){ mark(p, 0); });
+    fillAll(true); applyBody();
   }
   window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ equalize(); if (st[2] === 2) label(); }, 150); });
   if ('MutationObserver' in window) new MutationObserver(function(){
-    details(); setTimeout(function(){ document.querySelectorAll('.ap-row.open').forEach(function(o){ fillSlot(o, false); }); equalize(); if (st[2] === 2) label(); }, 80);
+    setTimeout(function(){ fillAll(false); equalize(); if (st[2] === 2) label(); }, 80);   // ganti bahasa: isi sekat dibaca ulang dari teks yang sudah diterjemahkan
   }).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
   window.addEventListener('load', equalize); setTimeout(equalize, 400);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalize);
+  fillAll(false); equalize();
   return { toggle: toggle, reset: reset };
 })();
 
@@ -1087,7 +1052,7 @@ window.AP = (function(){
   var inner = document.createElement('div'); inner.className = 'tb-in'; var ind = document.createElement('i'); ind.className = 'tb-ind'; inner.appendChild(ind);
   var links = ITEMS.map(function(it, k){
     var a = document.createElement('a'); a.className = 'tb-a'; a.href = '#' + it[0]; a.setAttribute('data-id', it[0]);
-    a.addEventListener('click', function(e){ e.preventDefault(); var s = document.getElementById(it[0]); if (s) s.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); });
+    a.addEventListener('click', function(e){ e.preventDefault(); var s = document.getElementById(it[0]); if (s) { if (window.Glide) Glide.to(s); else s.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); } });
     inner.appendChild(a); return a;
   });
   bar.appendChild(inner);
@@ -1097,18 +1062,19 @@ window.AP = (function(){
     links.forEach(function(a, k){ a.textContent = ITEMS[k][en ? (sh ? 4 : 2) : (sh ? 3 : 1)]; }); place();
   }
   function place(){
-    var a = current && inner.querySelector('.tb-a[data-id="' + current + '"]'); if (!a) { ind.style.width = '0'; return; }
+    var a = current && inner.querySelector('.tb-a[data-id="' + current + '"]'); if (!a) { ind.style.transform = 'translateX(0) scaleX(0)'; return; }
     var pad = parseFloat(getComputedStyle(a).paddingLeft) || 0;
-    ind.style.width = Math.max(0, a.offsetWidth - pad * 2) + 'px'; ind.style.transform = 'translateX(' + (a.offsetLeft + pad) + 'px)';
+    ind.style.transform = 'translateX(' + (a.offsetLeft + pad) + 'px) scaleX(' + (Math.max(0, a.offsetWidth - pad * 2) / 100) + ')';
   }
   function setActive(id){
     if (id === current) return; current = id;
     links.forEach(function(a){ var on = a.getAttribute('data-id') === id; a.classList.toggle('on', on); if (on) { a.setAttribute('aria-current', 'true'); a.classList.remove('lit'); void a.offsetWidth; a.classList.add('lit'); } else a.removeAttribute('aria-current'); });
     place();
   }
-  var ticking = false;
+  var ticking = false, hold = false;   // hold: selama Glide berjalan, penanda langsung ke tujuan (tidak meloncat melewati tiap bagian)
+  window.addEventListener('glide', function(e){ var d = e.detail || {}; if (d.state === 'start') { hold = true; if (d.id) setActive(d.id); } else { hold = false; onScroll(); } });
   function onScroll(){
-    if (ticking) return; ticking = true;
+    if (ticking || hold) return; ticking = true;
     requestAnimationFrame(function(){
       ticking = false; var vh = window.innerHeight, act = null;
       ITEMS.forEach(function(it){ var s = document.getElementById(it[0]); if (s && s.getBoundingClientRect().top <= vh * 0.4) act = it[0]; });
@@ -1122,59 +1088,98 @@ window.AP = (function(){
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 
-/* PAGING ALA TIKTOK antara INTRO dan BERANDA.
-   Intro > beranda: scroll ringan (12% layar) sudah cukup. Beranda > intro: harus jauh lebih niat (45% layar); yang kecil ditolak dan beranda "memantul" kembali.
-   Roda/trackpad: dicegat lalu dianimasikan langsung (tanpa jeda). Sentuhan: mengikuti jari, lalu menetap dengan animasi ber-easing. */
+/* GLIDE: satu-satunya gerak scroll untuk semua perpindahan bagian (bar atas, menu bulat, tombol tautan, tombol Lanjut, klik jalur slider).
+   Menggantikan scrollIntoView bawaan browser yang melaju kencang di tengah lalu berhenti mendadak.
+   Durasi mengikuti jarak, awal dan akhir lembut, tujuan baru di tengah jalan melanjutkan laju (tidak berhenti dulu), sentuhan pengguna langsung mengambil alih. */
 (function(){
-  var hero = document.getElementById('hero'); if (!hero) return;
   var root = document.documentElement, reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var animating = false, raf = 0, lastY = window.scrollY, startY = null, idle = 0, acc = 0, accT = 0, WT = 0, swallow = false, bumpT = 0;
-  function H(){ return hero.offsetTop; }
-  function ease(t){ return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function stop(){ if (!animating) return; cancelAnimationFrame(raf); animating = false; root.style.scrollBehavior = ''; }
-  function go(target){
-    var from = window.scrollY; if (animating) return;
-    if (Math.abs(target - from) < 2) { lastY = from; return; }
-    if (reduced) { root.style.scrollBehavior = 'auto'; window.scrollTo(0, target); root.style.scrollBehavior = ''; lastY = target; return; }
-    animating = true; startY = null; root.style.scrollBehavior = 'auto';   // CSS global memakai scroll-behavior:smooth; matikan sementara agar tidak berebut
-    var dur = Math.min(640, 400 + Math.abs(target - from) * 0.22), t0 = performance.now();
-    (function step(now){
-      var p = Math.min(1, (now - t0) / dur); window.scrollTo(0, from + (target - from) * ease(p));
-      if (p < 1) raf = requestAnimationFrame(step); else { animating = false; root.style.scrollBehavior = ''; lastY = window.scrollY; startY = null; }
-    })(t0);
+  var raf = 0, on = false, curId = null, vel = 0, lastY = 0, lastT = 0;   // vel: kecepatan terakhir (px/ms), dipakai agar tujuan baru melanjutkan laju
+  function maxY(){ return Math.max(0, root.scrollHeight - window.innerHeight); }
+  function weak(){   // perangkat lemah: tier intro lite/low, atau Windows 7/8, atau <= 4 inti, atau <= 4 GB
+    var st = document.querySelector('.stage'); if (st && (st.classList.contains('lite') || st.classList.contains('low'))) return true;
+    var m = navigator.deviceMemory || 8, c = navigator.hardwareConcurrency || 8;
+    return c <= 4 || m <= 4 || /Windows NT 6\.[01]/.test(navigator.userAgent);
   }
-  function bump(){ if (bumpT) return; hero.classList.add('bump'); bumpT = setTimeout(function(){ hero.classList.remove('bump'); bumpT = 0; }, 400); }
-  window.addEventListener('wheel', function(e){
-    if (e.ctrlKey || root.classList.contains('lock') || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-    var now = performance.now(), y = window.scrollY, h = H(), d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
-    if (animating) { e.preventDefault(); WT = now; return; }
-    if (swallow) { if (now - WT > 160) swallow = false; else { e.preventDefault(); WT = now; return; } }   // telan sisa inersia trackpad setelah pindah halaman
-    var inIntro = y < h - 2, atHero = Math.abs(y - h) <= 2;
-    if (!(inIntro || (atHero && d < 0))) { acc = 0; return; }   // di luar zona intro-beranda: scroll bebas
-    if (inIntro && y < 2 && d < 0) return;
-    e.preventDefault(); WT = now;
-    if (now - accT > 220 || (acc !== 0 && (acc > 0) !== (d > 0))) acc = 0;
-    acc += d; accT = now;
+  function ease(t){ var s = .5 - .5 * Math.cos(Math.PI * t), c = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; return .6 * s + .4 * c; }
+  function fire(state, id){ try { window.dispatchEvent(new CustomEvent('glide', { detail: { state: state, id: id || null } })); } catch (x) {} }
+  function end(){ if (!on) return; cancelAnimationFrame(raf); on = false; root.style.scrollBehavior = ''; fire('end', curId); curId = null; }
+  function run(y1, dur, id){
+    var tgt = typeof y1 === 'function' ? y1 : null; if (tgt) y1 = tgt();   // tujuan berupa fungsi: posisi bagian dihitung ulang tiap frame, jadi bergesernya tata letak (font, gambar) saat meluncur tidak membuat mendarat di bagian lain
+    y1 = Math.min(Math.max(0, y1), maxY());
+    var y0 = window.scrollY, d = Math.abs(y1 - y0);
+    if (d < 2) return;
+    if (reduced) { root.style.scrollBehavior = 'auto'; window.scrollTo(0, y1); root.style.scrollBehavior = ''; return; }
+    var resumed = on, v0 = on ? vel : 0, tPrev = on ? lastT : 0; if (on) cancelAnimationFrame(raf);
+    on = true; curId = id || null; lastT = 0; root.style.scrollBehavior = 'auto';   // CSS global memakai scroll-behavior:smooth; matikan selama Glide agar tidak berebut
+    fire('start', curId);
     var vh = window.innerHeight;
-    if (acc > 0) { if (inIntro && acc >= vh * 0.12) { swallow = true; acc = 0; go(h); } }
-    else if (acc < 0) { if (-acc >= vh * 0.45) { swallow = true; acc = 0; go(0); } else if (atHero) bump(); }
-  }, { passive: false });
-  window.addEventListener('touchstart', stop, { passive: true });
-  window.addEventListener('keydown', stop);
-  function settle(){
-    var y = window.scrollY, h = H(), s = startY; startY = null;
-    if (animating || s === null || !h) { lastY = y; return; }
-    if (y > h + 4 || y < 2) { lastY = y; return; }          // di luar zona: scroll bebas
-    var d = y - s, vh = window.innerHeight, target;
-    if (d === 0) { lastY = y; return; }
-    if (d > 0) target = (y >= vh * 0.12) ? h : 0;            // turun dari intro
-    else target = ((h - y) >= vh * 0.45) ? 0 : h;            // naik dari beranda
-    if (Math.abs(y - target) < 2) { lastY = y; return; }
-    go(target);
+    if (!resumed && d > 2.5 * vh && weak()) {   // jauh + perangkat lemah: lewati isi di tengah (tak terbaca pada kecepatan itu), luncurkan 2,5 layar terakhir
+      y0 = y1 - (y1 > y0 ? 1 : -1) * 2.5 * vh; d = 2.5 * vh; window.scrollTo(0, y0);
+    }
+    var T = dur || Math.round(Math.min(1300, 480 + 300 * Math.log(1 + d / vh))), t0 = tPrev || null;   // tujuan baru di tengah jalan: waktu dilanjutkan dari frame sebelumnya (tanpa satu frame diam)
+    raf = requestAnimationFrame(function step(now){
+      if (t0 === null) t0 = now;   // waktu dihitung dari frame pertama, bukan dari klik, supaya frame awal yang berat tidak memakan gerak
+      var p = Math.min(1, (now - t0) / T), y;
+      if (tgt) y1 = Math.min(Math.max(0, tgt()), maxY());
+      if (resumed) { var p2 = p * p, p3 = p2 * p; y = y0 * (2 * p3 - 3 * p2 + 1) + v0 * T * (p3 - 2 * p2 + p) + y1 * (3 * p2 - 2 * p3); }   // Hermite: mulai dengan kecepatan lama, berakhir lembut di nol
+      else y = y0 + (y1 - y0) * ease(p);
+      y = Math.min(Math.max(0, y), maxY());
+      if (lastT) vel = (y - lastY) / Math.max(1, now - lastT); lastY = y; lastT = now;
+      window.scrollTo(0, y);
+      if (p < 1) raf = requestAnimationFrame(step); else { on = false; root.style.scrollBehavior = ''; var i = curId; curId = null; fire('end', i); }
+    });
   }
-  window.addEventListener('scroll', function(){
-    if (animating) return;
-    if (startY === null) startY = lastY;
-    clearTimeout(idle); idle = setTimeout(settle, 90);
-  }, { passive: true });
+  window.Glide = {
+    to: function(el, o){ if (el) run(function(){ return el.getBoundingClientRect().top + window.scrollY; }, o && o.dur, el.id); },
+    toY: function(y, o){ run(y, o && o.dur, null); },
+    cancel: end,
+    get active(){ return on; }
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach(function(ev){ window.addEventListener(ev, end, { passive: true, capture: true }); });
+  // tautan # di dalam halaman (Lihat Portofolio, Langsung ke Kontak, Unduh/kembali, tombol Lanjut) ikut Glide
+  document.addEventListener('click', function(e){
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1), el = id && document.getElementById(id); if (!el) return;
+    e.preventDefault();
+    Glide.to(el, a.id === 'p0Scroll' ? { dur: 580 } : null);   // Lanjut: durasi sama dengan paging roda (intro > beranda)
+    if (a.id === 'p0Scroll') setTimeout(function(){   // pengaman: tombol Lanjut sudah memudar, jadi bila halaman tetap di intro (scroll tidak bergerak) lompatkan langsung ke Hero
+      if (!Glide.active && window.scrollY < 4) { var r = document.documentElement; r.style.scrollBehavior = 'auto'; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY); r.style.scrollBehavior = ''; }
+    }, 1600);
+  });
+})();
+
+/* EKOSISTEM BELAJAR: tiga kolom akun. Ketuk memilih (ketuk lagi = kembali ke bawaan SCIENTECHN). Semua deskripsi ditumpuk di satu sel grid,
+   jadi tinggi blok = teks terpanjang dan tidak ada loncatan; yang dianimasikan hanya opacity. */
+(function(){
+  var b = document.getElementById('stBlock'); if (!b) return;
+  var cols = b.querySelectorAll('.st-col'), ds = b.querySelectorAll('.st-d');
+  function show(i){
+    ds.forEach(function(d, k){ var on = k === i; d.classList.toggle('on', on); d.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+    cols.forEach(function(x, k){ var on = k === i - 1; x.classList.toggle('open', on); x.setAttribute('aria-pressed', String(on)); });
+  }
+  cols.forEach(function(x, k){ x.addEventListener('click', function(){ show(x.classList.contains('open') ? 0 : k + 1); }); });
+})();
+
+/* KARTU PEMBUKA: pas satu frame, rapat. Semua ukuran isi (huruf, jarak, padding) dikali faktor --k yang dicari otomatis
+   (pencarian biner) sampai tinggi isi persis sebesar frame layar. Jalan saat muat, ubah ukuran, ganti bahasa, dan setelah font siap. */
+(function(){
+  var c = document.querySelector('.cv-card-hl'); if (!c) return;
+  var probe = document.createElement('div'); probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  function fit(){
+    var fr = probe.offsetHeight - 34; if (fr < 260) return;   // 34 px = tinggi bar atas
+    if (window.innerWidth >= 700) fr = Math.min(fr, Math.max(740, window.innerWidth * .75));   // sama dengan batas --fr di CSS: layar lebar tapi sangat tinggi tidak menarik kartu setinggi layar
+    c.setAttribute('data-fit', '');
+    var fl = window.innerHeight < 420 ? .92 : .7, lo = fl, hi = 1.8, i, mid, old = c.style.minHeight;   // layar sangat pendek (HP landscape): huruf tidak dikecilkan di bawah ~13px (faktor .92), kartu boleh lebih tinggi dari layar dan digulir
+    function hgt(k){ c.style.setProperty('--k', k); c.style.minHeight = '0'; var x = c.getBoundingClientRect().height; c.style.minHeight = old; return x; }
+    for (i = 0; i < 14; i++){ mid = (lo + hi) / 2; if (hgt(mid) <= fr) lo = mid; else hi = mid; }
+    var k = lo; while (hgt(k) > fr && k > fl) k -= .01;   // verifikasi akhir: turunkan selangkah sampai benar-benar muat (batas baris bisa bergeser sedikit)
+    c.style.setProperty('--k', k);
+  }
+  var t; function later(){ clearTimeout(t); t = setTimeout(fit, 120); }
+  fit(); window.addEventListener('resize', later); window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  if ('MutationObserver' in window) new MutationObserver(function(){ setTimeout(fit, 90); }).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
 })();
