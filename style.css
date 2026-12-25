@@ -1467,3 +1467,143 @@ html[lang="en"] .sn-wrap:not(:has(.sn))::before{content:"No notes in this browse
 @media(max-width:560px){
 .hero-tags{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ===== Galeri karya ===== */
+.gl{margin-top:8px;min-width:0}
+.gl-track{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;padding:4px 0 14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.gl-slide{grid-area:1/1;justify-self:center;width:82%;max-width:460px;min-width:0;transform:translateX(calc(var(--d)*(100% + 12px) + var(--drag,0px)));transition:transform .5s cubic-bezier(.22,.8,.25,1),opacity .5s}
+.gl-slide.far{opacity:0;pointer-events:none}
+.gl-track.drag .gl-slide,.gl-slide.jump{transition:none}
+.gl-card{height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;border:1.5px solid var(--kb);background:var(--bg);transform:scale(.92);opacity:.55;transition:transform .5s,opacity .5s}
+.gl-slide.on .gl-card{transform:none;opacity:1}
+.gl-art{aspect-ratio:4/3;position:relative;background:linear-gradient(140deg,#24262f,#565a6b)}
+.gl-card.h-orange .gl-art{background:linear-gradient(140deg,#9d174d,#ea580c)}
+.gl-card.h-blue .gl-art{background:linear-gradient(140deg,#1e1b4b,#4f46e5)}
+.gl-card.h-purple .gl-art{background:linear-gradient(140deg,#4c1d95,#c026d3)}
+.gl-card.h-teal .gl-art{background:linear-gradient(140deg,#064e3b,#0d9488)}
+.gl-card.h-rose .gl-art{background:linear-gradient(140deg,#831843,#f43f5e)}
+.gl-art b{position:absolute;left:18px;right:18px;bottom:14px;color:#fff;font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.1}
+.gl-art img{position:absolute;width:100%;height:100%;object-fit:cover}
+.gl-tx{flex:1;display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;text-align:left}
+.gl-tx p,.gl-tx h3{margin:0}
+.gl-tx h3{font-size:19px}
+.gl-tx p{font-size:14px;color:var(--muted)}
+.gl-tx .gl-cat{color:var(--k);font-weight:700;font-size:13px}
+.gl-btn{margin-top:auto;display:block;text-align:center;padding:11px;border-radius:99px;font-weight:700;font-size:14px;background:var(--fg);color:var(--bg);text-decoration:none}
+.gl-btn.off{background:none;border:1.5px dashed var(--kb);color:var(--muted)}
+.gl-nav{display:flex;justify-content:center;align-items:center;gap:18px;font-size:14px;color:var(--muted)}
+.gl-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--fg);font-size:18px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.gl-slide,.gl-card{transition:none}}
+.gl-track{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+
+/* Galeri v39: cekung (dilihat dari dalam) dan lebih pendek */
+.gl-track{perspective:750px;padding:40px 0 44px}
+.gl-slide{width:58%;max-width:270px;transform-origin:50% 50%}
+.gl-card,.gl-slide.on .gl-card{transform:none}
+.gl-card{opacity:.8}
+.gl-slide.on .gl-card{opacity:1}
+.gl-art{aspect-ratio:5/4}
+.gl-art b{font-size:clamp(20px,6vw,28px);left:14px;right:14px}
+.gl-tx{padding:12px 14px 14px;gap:4px}
+.gl-tx h3{font-size:17px}
+.gl-tx p{font-size:13px}
+.gl-btn{padding:8px;font-size:13px}
+.gl-card.h-st{--k:#E11D2E;--kb:rgba(225,29,46,.55)}
+.gl-card.h-st .gl-art{background:linear-gradient(140deg,#3d060c,#e11d2e)}
+.gl-card.h-st .gl-art b{font-size:clamp(17px,5vw,28px)}
+
+/* Galeri v40: MC dominan, sisi sempit dan buram, penanda garis di atas */
+.gl-track{max-width:440px;margin:0 auto;padding:30px 0 34px}
+.gl-slide{width:74%;max-width:270px}
+.gl-slide:not(.on) .gl-card{filter:blur(3px);opacity:.6;cursor:pointer}
+.gl-nav{gap:4px}
+.gl-nav button{width:40px;height:40px;border:0;color:var(--muted);font-size:22px}
+.gl-n{display:flex;align-items:center;gap:5px}
+.gl-n i{width:8px;height:3px;border-radius:3px;background:var(--fg);opacity:.22;transition:width .3s,opacity .3s}
+.gl-n i.on{width:24px;opacity:.9}
+.gl-more{max-width:440px;margin:0 auto;min-height:8em;text-align:center;font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* Galeri v41: selebar layar, 10% - 80% - 10% */
+#porto{overflow-x:hidden}
+.gl-track{width:100vw;max-width:none;margin:0 0 0 calc(50% - 50vw);-webkit-mask-image:none;mask-image:none}
+.gl-slide{width:80%;max-width:none}
+.gl-slide:not(.on) .gl-card{filter:blur(2px);opacity:.7}
+.gl-art{aspect-ratio:4/3}
+.gl-more{max-width:560px;min-height:12em;text-align:left}
+.gl-more div{display:grid;grid-template-columns:5.5em 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.gl-more b{color:var(--fg)}
+.gl-more p{margin:0}
+@media(min-width:800px){
+  .gl-card{flex-direction:row;height:340px}
+  .gl-art{aspect-ratio:auto;flex:0 0 60%}
+  .gl-tx{justify-content:center;padding:28px 32px}
+  .gl-tx h3{font-size:28px}
+  .gl-tx p{font-size:16px}
+  .gl-btn{margin-top:14px}
+}
+
+/* Galeri v42: sayap trapesium, penanda di ruang atas, jarak aman kiri kanan */
+.gl{position:relative;margin-top:14px}
+.gl-track{width:100%;max-width:760px;margin:0 auto;padding:0}
+.gl-slide{position:relative;width:calc(100% - 92px);padding:46px 0}
+.gl-card{height:100%}
+.gl-slide:not(.on){cursor:pointer}
+.gl-nav{position:absolute;top:3px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap}
+.gl-art{aspect-ratio:16/10}
+.gl-tx{padding:10px 14px 14px}
+.gl-more{margin-top:12px;min-height:11em;font-size:13px}
+.gl-more div{padding:7px 0}
+@media(min-width:800px){
+  .gl-slide{width:calc(100% - 200px)}
+  .gl-card{height:260px}
+}
+@media(min-width:800px){.gl-art{aspect-ratio:auto;flex:0 0 55%;min-width:0}.gl-tx{min-width:0;flex:1 1 0}}
+
+/* Galeri v43: sisi membulat, geser mulus */
+.gl-slide,.gl-slide.far{transition:transform .5s cubic-bezier(.22,.8,.25,1),opacity .5s}
+.gl-track.drag .gl-slide,.gl-slide.jump{transition:none}
+.gl-slide .gl-card,.gl-slide:not(.on) .gl-card{position:relative;opacity:1;filter:none;border-radius:var(--r,22px);transition:border-radius .5s}
+.gl-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,#24262f,#565a6b);opacity:calc(var(--side,0)*.82);transition:opacity .5s}
+.gl-card.h-st::after{background:linear-gradient(160deg,#3d060c,#e11d2e)}
+.gl-card.h-orange::after{background:linear-gradient(160deg,#9d174d,#ea580c)}
+.gl-card.h-blue::after{background:linear-gradient(160deg,#1e1b4b,#4f46e5)}
+.gl-card.h-purple::after{background:linear-gradient(160deg,#4c1d95,#c026d3)}
+.gl-card.h-teal::after{background:linear-gradient(160deg,#064e3b,#0d9488)}
+.gl-card.h-rose::after{background:linear-gradient(160deg,#831843,#f43f5e)}
+.gl-track.drag .gl-card,.gl-track.drag .gl-card::after,.jump .gl-card,.jump .gl-card::after{transition:none}
+@media(prefers-reduced-motion:reduce){.gl-slide,.gl-card,.gl-card::after{transition:none}}
+.gl-art b,.gl-tx{opacity:calc(1 - var(--side,0));transition:opacity .5s}
+.gl-track.drag .gl-art b,.gl-track.drag .gl-tx{transition:none}
+
+/* Galeri v44: gerak roda, sisi dibentuk jendela */
+.gl-slide,.gl-slide.far{transition:none;opacity:1;pointer-events:auto}
+.gl-slide .gl-card,.gl-slide:not(.on) .gl-card{border-radius:22px;transition:none}
+.gl-card::after,.gl-art b,.gl-tx{transition:none}
+
+/* Galeri v46: penanda bebas tabrakan, pil label */
+.gl-nav{top:0}
+.gl-nav button{width:36px;height:34px}
+.gl-pills{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:4px 0 8px;padding:0}
+.gl-pills li{margin:0;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;color:var(--fg);border:1px solid rgba(234,120,40,.55);background:rgba(234,120,40,.16)}
+.gl-pills li:nth-child(2){border-color:rgba(147,90,230,.55);background:rgba(147,90,230,.16)}
+.gl-pills li:nth-child(3){border-color:rgba(20,160,148,.55);background:rgba(20,160,148,.16)}
+/* Galeri v47: di layar lebar, sisi diperluas lalu memudar */
+@media(min-width:800px){
+  .gl-track{width:min(1040px,100vw - 48px);max-width:none;margin-left:calc(50% - min(520px,50vw - 24px));
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+  .gl-slide{width:560px}
+}
+/* Galeri v48: di HP thumbnail lebih dari 60% kartu */
+@media(max-width:799px){
+  .gl-art{aspect-ratio:4/5;flex:1 0 auto}
+  .gl-tx{flex:0 0 auto;gap:2px;padding:8px 12px 10px}
+  .gl-tx .gl-cat{display:none}
+  .gl-tx h3{font-size:16px}
+  .gl-tx p{font-size:12px;line-height:1.4}
+  .gl-pills{gap:4px;margin:3px 0 6px}
+  .gl-pills li{padding:1px 7px;font-size:10.5px}
+  .gl-btn{padding:5px;font-size:12px}
+}
+/* Galeri v49: di HP semua kartu satu pola (seperti Poster) */
+@media(max-width:799px){ .gl-art{flex:0 0 auto} .gl-tx{flex:1 0 auto} }
+@media(min-width:800px){ .gl-hp{display:none} }
