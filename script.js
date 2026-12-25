@@ -428,7 +428,7 @@ var I18N = (function(){
   function get(){ return lang; }
 
   function register(){
-    var skip = '.meta-panel,#skillList,#skillOverview';
+    var skip = '.meta-panel,#skillList,#skillOverview,#gl';
     document.querySelectorAll('body *').forEach(function(el){
       if (['SCRIPT','STYLE','svg','path','circle','VIDEO'].indexOf(el.tagName) > -1 || el.closest('svg')) return;
       if (el.closest(skip)) return;
@@ -1182,4 +1182,83 @@ window.AP = (function(){
   fit(); window.addEventListener('resize', later); window.addEventListener('load', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   if ('MutationObserver' in window) new MutationObserver(function(){ setTimeout(fit, 90); }).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+})();
+
+/* Galeri karya (putar tanpa ujung). Isi KARYA: id/en = [kategori, judul, deskripsi], img = gambar, link = alamat karya. */
+(function(){
+  var root=document.getElementById('gl'); if(!root) return;
+  var soon=[[['Tujuan','Menyusul bersama karyanya.'],['Proses','Menyusul bersama karyanya.'],['Hasil','Menyusul bersama karyanya.']],[['Goal','Coming with the work.'],['Process','Coming with the work.'],['Result','Coming with the work.']]];
+  function item(hue,c,ce,t,te,a,ae){return {hue:hue,id:[c,t,a,soon[0]],en:[ce,te,ae,soon[1]],img:'',link:''};}
+  var KARYA=[{hue:'st',nolink:true,img:'',link:'',
+      id:['Ekosistem belajar','SCIENTECHN','Belajar nggak harus satu cara.',[['Masalah','Tiap orang menyerap materi dengan cara yang berbeda.'],['Solusi','Saya merancang satu materi inti yang diolah menjadi tiga bentuk di tiga akun.'],['Hasil','Berjalan rutin 20 minggu dengan sekitar 90 konten.']]],
+      en:['Learning ecosystem','SCIENTECHN','Learning is not one-size-fits-all.',[['Problem','People absorb the same lesson in different ways.'],['Solution','I designed one core lesson that becomes three formats across three accounts.'],['Result','Running steadily for 20 weeks with about 90 pieces of content.']]]},
+    item('orange','Desain grafis','Graphic design','Poster','Posters','Bikin orang berhenti menggulir.','Made to stop the scroll.'),
+    item('blue','Identitas visual','Visual identity','Logo','Logos','Satu tanda, langsung dikenali.','One mark, instantly known.'),
+    item('purple','Video','Video','Video dan film','Video and film','Dari naskah sampai layar.','From script to screen.'),
+    item('teal','Olah foto','Photo editing','Edit foto','Photo edits','Foto biasa, cerita baru.','Same photo, new story.'),
+    item('rose','Cetak','Print','Stiker','Stickers','Kecil, nempel, diingat.','Small, sticky, remembered.')];
+  var TAGS=[[['Animasi','Materi belajar','Konten'],['Animation','Learning material','Content']],
+    [['Desain grafis','Tipografi','Layout'],['Graphic design','Typography','Layout']],
+    [['Identitas','Vektor'],['Identity','Vector']],
+    [['Editor video','Cerita'],['Video editing','Story']],
+    [['Retouch','Warna'],['Retouch','Color']],
+    [['Ilustrasi','Cetak'],['Illustration','Print']]];
+  var t=root.querySelector('.gl-track'), num=root.querySelector('.gl-n'), more=root.querySelector('.gl-more'), N=KARYA.length, L=KARYA.slice();
+  while(N>1&&L.length<12) L=L.concat(KARYA);
+  var M=L.length, cur=0, old=[], x0=null, y0=0, dx=0, moved=false;
+  var S=L.map(function(){var s=document.createElement('article'); s.className='gl-slide'; t.appendChild(s); return s;});
+  function fill(){var en=document.documentElement.lang==='en';
+    S.forEach(function(s,i){var w=L[i], x=w[en?'en':'id'];
+      s.innerHTML='<div class="gl-card h-'+w.hue+'"><div class="gl-art">'+(w.img?'<img draggable="false" alt="'+x[1]+'" src="'+w.img+'">':'<b>'+x[1]+'</b>')+'</div><div class="gl-tx"><p class="gl-cat">'+x[0]+'</p><h3>'+x[1]+'</h3><p>'+x[2]+'</p><ul class="gl-pills">'+TAGS[i%N][en?1:0].map(function(g){return '<li>'+g+'</li>';}).join('')+'</ul>'+(w.nolink&&!w.link?'<span class="gl-btn off gl-hp">'+(en?'Link coming soon':'Link menyusul')+'</span>':w.link?'<a class="gl-btn" target="_blank" rel="noopener" draggable="false" href="'+w.link+'">'+(en?'View work':'Lihat karya')+'</a>':'<span class="gl-btn off">'+(en?'Coming soon':'Segera hadir')+'</span>')+'</div></div>';});
+    shown=-1; place();}
+  // Gerak roda: posisi pecahan + pegas tanpa pantulan. Sisi dibentuk oleh "jendela" tetap (clip-path).
+  var GAP=12, pos=0, tg=0, v=0, p0=0, lx=0, lt=0, fl=0, last=0, run=false, shown=-1;
+  function mod(n,m){return ((n%m)+m)%m;}
+  function rounded(pt,r){var n=pt.length, d='';
+    for(var i=0;i<n;i++){var c=pt[i], a=pt[(i+n-1)%n], b=pt[(i+1)%n];
+      var u=function(o){var dx=o[0]-c[0], dy=o[1]-c[1], l=Math.hypot(dx,dy)||1, m=Math.min(r,l/2); return [c[0]+dx/l*m, c[1]+dy/l*m];};
+      var s=u(a), e=u(b); d+=(i?'L':'M')+s[0]+' '+s[1]+'Q'+c[0]+' '+c[1]+' '+e[0]+' '+e[1];}
+    return d+'Z';}
+  function frame(){var W=t.clientWidth, H=t.clientHeight, w=S[0].offsetWidth; if(!W||!H) return;
+    }
+  function place(){var w=S[0].offsetWidth||220, h=(S[0].offsetHeight||360)-92;
+    S.forEach(function(s,i){var p=mod(i-pos,M); if(p>M/2) p-=M;
+      var a=Math.abs(p), q=Math.min(a,1), sg=p<0?-1:1;
+      s.style.transform='translateX('+(p*(w+GAP)-sg*q*5)+'px) perspective(900px) rotateY('+(-sg*q*18)+'deg) scale(1,'+(1+Math.pow(q,6)*92/h)+')';
+      s.style.visibility=a<2?'visible':'hidden';
+      s.style.setProperty('--side',q);});
+    var c=mod(Math.round(pos),M); if(c!==shown){shown=cur=c; draw();}}
+  function draw(){var c=cur%N;
+    S.forEach(function(s,i){var on=i===cur; s.classList.toggle('on',on); s.setAttribute('aria-hidden',!on);
+      var l=s.querySelector('a'); if(l) l.tabIndex=on?0:-1;});
+    num.setAttribute('aria-label',(c+1)+' / '+N);
+    num.innerHTML=KARYA.map(function(_,i){return '<i'+(i===c?' class="on"':'')+'></i>';}).join('');
+    more.innerHTML=KARYA[c][document.documentElement.lang==='en'?'en':'id'][3].map(function(r){return '<div><b>'+r[0]+'</b><p>'+r[1]+'</p></div>';}).join('');
+    frame();}
+  function tick(now){var dt=Math.min(.032,(now-last)/1000||.016); last=now;
+    if(x0!==null){run=false; return;}
+    v+=(70*(tg-pos)-16.7*v)*dt; pos+=v*dt;
+    if(Math.abs(tg-pos)<.001&&Math.abs(v)<.01){pos=tg; v=0; run=false;}
+    place(); if(run) requestAnimationFrame(tick);}
+  function move(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches){pos=tg; place(); return;}
+    if(!run){run=true; last=performance.now(); requestAnimationFrame(tick);}}
+  function go(k){tg=Math.round(tg)+k; move();}
+  root.querySelector('.gl-prev').onclick=function(){go(-1);};
+  root.querySelector('.gl-next').onclick=function(){go(1);};
+  t.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1); if(e.key==='ArrowRight')go(1);});
+  t.addEventListener('pointerdown',function(e){if(e.button)return; x0=lx=e.clientX; y0=e.clientY; p0=pos; moved=false; fl=0; lt=e.timeStamp; v=0;});
+  addEventListener('pointermove',function(e){if(x0===null)return; dx=e.clientX-x0;
+    if(!moved&&(Math.abs(dx)<9||Math.abs(dx)<Math.abs(e.clientY-y0)))return;
+    moved=true; var w=S[0].offsetWidth+GAP, dt=(e.timeStamp-lt)/1000; if(dt>0) fl=-(e.clientX-lx)/w/dt;
+    lx=e.clientX; lt=e.timeStamp; pos=p0-dx/w; place();});
+  function end(e){if(x0===null)return; x0=null;
+    if(moved){ if(e.timeStamp-lt>90) fl=0; v=Math.max(-5,Math.min(5,fl)); tg=Math.round(pos+v*.18); }
+    else tg=Math.round(tg);
+    move();}
+  addEventListener('pointerup',end); addEventListener('pointercancel',end);
+  t.addEventListener('click',function(e){if(moved){e.preventDefault(); moved=false; return;}
+    var s=e.target.closest('.gl-slide'); if(s&&!s.classList.contains('on')){e.preventDefault(); var k=mod(S.indexOf(s)-Math.round(pos),M); if(k>M/2) k-=M; go(k);}},true);
+  if(window.ResizeObserver) new ResizeObserver(function(){frame(); place();}).observe(t);
+  new MutationObserver(fill).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  fill();
 })();
