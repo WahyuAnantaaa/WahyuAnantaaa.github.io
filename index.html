@@ -1,275 +1,29 @@
-<!DOCTYPE html>
-<html lang="id" data-theme="light">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>I Gede Wahyu Ananta · Web CV</title>
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('wahyu-cv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('hero-wait')}catch(e){}</script>
-<!-- BACKEND STICKY NOTE (opsional). Kosongkan = mode lokal (tersimpan di browser ini saja).
-     Isi dari Supabase: Project Settings > API (Project URL dan anon public key). Panduan: PANDUAN-BACKEND.md -->
-<script>window.WAHYU_NOTES={url:'',anonKey:''};</script>
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Web CV I Gede Wahyu Ananta, siswa Desain Komunikasi Visual SMKN 3 Singaraja. Mengubah ide gila di bidang seni dan teknis menjadi karya nyata.">
-<meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14161B" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="id_ID">
-<meta property="og:title" content="I Gede Wahyu Ananta · Web CV">
-<meta property="og:description" content="Web CV I Gede Wahyu Ananta, siswa Desain Komunikasi Visual SMKN 3 Singaraja. Mengubah ide gila di bidang seni dan teknis menjadi karya nyata.">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233440D6'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"I Gede Wahyu Ananta","jobTitle":"Siswa Desain Komunikasi Visual","affiliation":{"@type":"EducationalOrganization","name":"SMKN 3 Singaraja"},"address":{"@type":"PostalAddress","addressLocality":"Singaraja","addressRegion":"Bali","addressCountry":"ID"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital@1&family=Anton&family=Inter:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<!-- STATUS KOLABORASI (satu sumber untuk beranda dan CV): ubah data-collab di <body> jadi "false" untuk menampilkan "Belum tersedia" -->
-<body data-collab="true">
-<div class="orb-wrap" id="orbWrap" role="navigation" aria-label="Menu pintasan">
-  <div class="orb-fx" id="orbFx" aria-hidden="true"></div>
-  <div class="orb-panel" id="orbPanel" role="menu" aria-label="Pintasan" data-side="right"></div>
-  <button class="orb" id="orb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="orbPanel" aria-label="Buka pintasan"><span class="orb-core"></span></button>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>I Gede Wahyu Ananta</title>
+<meta name="claude:search" content="CV web I Gede Wahyu Ananta versi alternatif: karya, keahlian, pengalaman, dan kontak. Tampilan minimalis netral dengan mode gelap terang, judul diketik, dan galeri karya.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body><a class="pill side lf" href="#home"><i>W</i>WAHYU</a>
+<nav class="pill hide"><div class="links"><a href="#karya"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Karya</span></a><a href="#bisa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7l9-12h-6z"/></svg><span>Bisa apa</span></a><a href="#tentang"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c1-9 15-9 16 0"/></svg><span>Tentang</span></a><a href="#jejak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V4h6v4"/></svg><span>Pengalaman</span></a><a href="#badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 1 0 0 12a6 6 0 0 0 0-12M8 14l-2 7l6-3l6 3l-2-7"/></svg><span>Badge</span></a><a href="#kontak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3 7l9 7l9-7"/></svg><span>Hubungi</span></a></div></nav>
+<div class="pill side rt"><button id="lang" aria-label="Ganti bahasa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg></button><button id="theme" aria-label="Ganti mode gelap atau terang">◐</button></div>
+<section id="home"><div class="run" aria-hidden="true">WAHYU ANANTA&nbsp;WAHYU ANANTA&nbsp;</div><img class="me" src="aset/b99730e2.webp" alt="I Gede Wahyu Ananta"><h1 class="sr">I Gede Wahyu Ananta</h1><span class="down">GULIR KE BAWAH</span></section>
+<section id="karya"><p class="label">Karya pilihan</p><h2 data-type>Galeri Karya</h2><p class="lead">Hal yang saya rancang dan kerjakan.</p>
+<div class="flow" id="flow"><div class="card">SCIENTECHN</div><div class="card">Proyek mandiri<br>(menyusul)</div><div class="card">Film tugas akhir<br>(menyusul)</div></div>
+<div class="info" aria-live="polite"><h3 id="wt"></h3><p id="wd"></p><a id="wl" target="_blank" rel="noopener">Lihat karya ↗</a><button data-go="-1" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button> <button data-go="1" aria-label="Berikutnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7l-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section><section id="bisa" class="two"><div><p class="label">Kemampuan</p><h2 data-type>Yang Saya Bisa</h2><p class="lead">Merancang, mengedit, sampai menyiapkan hasilnya siap pakai.</p><div class="icons"><figure><img src="aset/e3b84f49.svg" alt=""><figcaption>Word</figcaption></figure><figure><img src="aset/ba9bca0c.svg" alt=""><figcaption>Excel</figcaption></figure><figure><img src="aset/c31330eb.svg" alt=""><figcaption>PowerPoint</figcaption></figure><figure><img src="aset/119765c3.svg" alt=""><figcaption>Docs</figcaption></figure><figure><img src="aset/acaa0729.svg" alt=""><figcaption>Sheets</figcaption></figure><figure><img src="aset/3b22e3e9.svg" alt=""><figcaption>Slides</figcaption></figure><figure><img src="aset/c1f4368b.svg" alt=""><figcaption>Drive</figcaption></figure><figure><img src="aset/0815c7ab.svg" alt=""><figcaption>Gmail</figcaption></figure><figure><img src="aset/6e86508d.svg" alt=""><figcaption>CorelDRAW</figcaption></figure><figure><img src="aset/7ce594c3.svg" alt=""><figcaption>Canva</figcaption></figure><figure><img src="aset/8553b6e6.svg" alt=""><figcaption>CapCut</figcaption></figure><figure><img src="aset/23a67de1.webp" alt=""><figcaption>Notion</figcaption></figure><figure><img src="aset/5c52919f.webp" alt=""><figcaption>GitHub</figcaption></figure><figure><img src="aset/e561df22.svg" alt=""><figcaption>ibisPaint</figcaption></figure><figure><img src="aset/2ef4fd69.svg" alt=""><figcaption>Meet</figcaption></figure></div></div>
+<div class="nums"><div class="box"><em>01</em><h3>Desain &amp; Video</h3><ul><li>Poster dan infografis: atur judul, gambar, dan urutan baca.</li><li>Identitas visual: logo, warna, huruf, dan contoh penerapan.</li><li>Video pendek: potong klip, beri teks dan musik.</li></ul><div class="tags"><span>Poster</span><span>Identitas visual</span><span>Tipografi</span><span>Layout</span><span>CorelDRAW</span><span>Canva</span><span>CapCut</span></div></div>
+<div class="box"><em>02</em><h3>Office &amp; Web</h3><ul><li>Dokumen: proposal dan laporan dengan daftar isi rapi.</li><li>Data: tabel, rumus, dan grafik yang mudah dibaca.</li><li>Presentasi dan web: susun slide, simpan berkas di GitHub.</li></ul><div class="tags"><span>Word</span><span>Excel</span><span>PowerPoint</span><span>Google Workspace</span><span>Notion</span><span>GitHub</span></div></div></div></section><section id="tentang"><p class="label">Tentang saya</p><h2 data-type>Ide Gila. Karya Nyata.</h2><div class="who"><img src="aset/7698796a.webp" alt=""><div><h3>I Gede Wahyu Ananta</h3><div class="stats"><div><small>JURUSAN</small><b>DKV</b></div><div><small>SEKOLAH</small><b>SMKN 3</b></div><div><small>KOTA</small><b>Singaraja</b></div></div><p class="lead">Berasal dari dunia humaniora, tetapi gemar menjelajahi dunia saintek. Ide saya pecah jadi beberapa bagian: rencanakan, eksekusi, uji, sampai selesai.</p></div></div>
+<div class="bawah"><div class="kini"><p class="label">Saat ini</p><ul><li><b>Membuat</b><span>Web CV dan proyek latihan</span></li><li><b>Menjelajah</b><span>Google Cloud lewat skill badge</span></li><li><b>Mendalami</b><span>Desain, data, dan presentasi</span></li></ul></div><div class="tumpuk"><div id="sifat" tabindex="0" role="button" aria-label="Kartu sifat, ketuk atau geser untuk berganti"><div class="kartu" style="--aksen:#f76b15"><small>01 / 03</small><b>Kreatif</b><p>Suka mencari cara lain untuk menyampaikan ide.</p></div><div class="kartu" style="--aksen:#0ea5e9"><small>02 / 03</small><b>Teliti</b><p>Cek ulang detail sebelum karya dikirim.</p></div><div class="kartu" style="--aksen:#30a46c"><small>03 / 03</small><b>Mau belajar</b><p>Mencoba hal baru sampai paham.</p></div></div><span class="petunjuk">Ketuk atau lempar kartunya</span></div><button class="box" id="trait"><i></i><i></i><span class="label">Sifat</span><b>Kreatif</b></button></div></section><section id="jejak"><p class="label">Perjalanan</p><h2 data-type>Pengalaman</h2>
+<div class="alt"><div class="mandiri"><p class="label">Belajar mandiri</p><ul><li><b>3 skill badge Google Cloud</b><span>Produktivitas dan kolaborasi, komputasi, serta Vision API.</span></li><li><b>SCIENTECHN</b><span>Satu materi inti diolah menjadi tiga bentuk di tiga akun.</span></li><li><b>Proyek latihan</b><span>Sedang disiapkan: desain, data, presentasi, dan dokumen.</span></li></ul></div><div class="sekolah"><img src="aset/8cfbe373.webp" alt="DKV"><div><p class="label">Sekolah</p><h3>SMKN 3 Singaraja, DKV</h3><p>Produser film tugas akhir, identitas visual, dan poster proyek kelas.</p></div></div></div></section><section id="badge"><p class="label">Pencapaian</p><h2 data-type>Sertifikat &amp; Badge</h2><p class="lead">Hasil belajar mandiri.</p><div class="serts"><div class="sert"><figure><img src="aset/ece63c03.png" alt="Skill badge Google Cloud"></figure><b>Implement Cloud Collaboration and Productivity Workflows</b><span>Google Cloud · Introductory</span></div><div class="sert"><figure><img src="aset/6404ee00.png" alt="Skill badge Google Cloud"></figure><b>The Basics of Google Cloud Compute</b><span>Google Cloud · Introductory</span></div><div class="sert"><figure><img src="aset/39337d40.png" alt="Skill badge Google Cloud"></figure><b>Analyze Images with the Cloud Vision API</b><span>Google Cloud · Introductory</span></div></div><a class="profil" href="https://www.skills.google/public_profiles/734af19d-1633-4532-b1a3-5f06539e6ef8" target="_blank" rel="noopener">Lihat profil Google Skills ↗</a></section>
+<section id="kontak" class="two"><div><p class="label">Hubungi saya</p><h2 class="hire">Yuk<br>Kerja<br>Bareng</h2><p><b>Punya ide di bidang seni atau teknis?</b></p><p class="lead">Kita diskusikan dulu, saya riset, lalu jalankan setelah cocok.</p></div>
+<div><a class="row" href="mailto:igedewahyuananta@gmail.com"><i>01</i><small>EMAIL</small>igedewahyuananta@gmail.com</a><a class="row" href="https://instagram.com/wahyuannt" target="_blank" rel="noopener"><i>02</i><small>INSTAGRAM</small>@wahyuannt</a><a class="row" href="https://youtube.com/@wahyuannt" target="_blank" rel="noopener"><i>03</i><small>YOUTUBE</small>@wahyuannt</a><button id="openChat">Kirim pesan →</button></div></section>
+<div id="chat">
+<div class="head"><b>Kirim pesan</b><button id="min" aria-label="Kecilkan">–</button><button id="close" class="x" aria-label="Tutup"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button></div>
+<div class="body"><textarea id="msg" aria-label="Pesan" placeholder="Ceritakan idemu…"></textarea><a class="btn solid" id="send" href="mailto:igedewahyuananta@gmail.com">Buka di email</a></div>
 </div>
+<dialog id="zoom"><button type="button" class="x" aria-label="Tutup"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button><img alt=""><b></b><span></span><a target="_blank" rel="noopener">Lihat bukti ↗</a></dialog>
 
-<div class="sect-title" id="sectTitle" aria-live="polite"></div>
-<nav class="topbar" id="topBar" aria-label="Bagian situs"></nav>
-<div class="slider" id="slider" aria-hidden="true"><div class="sl-thumb" id="slThumb"></div></div>
-
-<section class="p0" id="p0">
-  <h1 class="p0-welcome" id="p0Welcome" aria-live="off"></h1>
-  <div class="p0-banner" id="p0Banner">
-    <div class="stage" id="stage">
-      <div class="st-glow"></div>
-      <div id="stQs" aria-hidden="true"></div>
-      <div class="st-mq st-fill" aria-hidden="true"><div class="st-row"><div class="st-track"></div></div></div>
-      <div class="st-photo" role="img" aria-label="Foto I Gede Wahyu Ananta"></div>
-      <div class="st-mq st-line" aria-hidden="true"><div class="st-row"><div class="st-track"></div></div></div>
-    </div>
-  </div>
-  <div class="p0-flash" aria-hidden="true"></div>
-  <a href="#hero" class="p0-scroll" id="p0Scroll"><span>Lanjut</span>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
-</section>
-
-<main class="main" id="main">
-
-  <section class="hero" id="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-top">
-        <!-- FOTO FORMAL: assets/img/foto-formal.jpg (rasio 4:5) -->
-        <div class="hero-side"><div class="hero-portrait placeholder-img rv"><span class="ph-text">Foto formal</span><img class="hero-photo" src="assets/img/foto-formal.jpg" alt="Foto I Gede Wahyu Ananta" width="800" height="1000" decoding="async" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></div></div>
-        <div class="hero-info rv">
-          <div class="hero-meta">
-          <span class="status"><i class="dot"></i><span class="st-on">Tersedia untuk kolaborasi</span><span class="st-off">Belum tersedia untuk kolaborasi</span></span>
-            <span class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Singaraja, Bali</span>
-          </div>
-          <ul class="hero-tags" aria-label="Bidang keahlian">
-            <li><span>Desainer</span><span>Grafis</span></li><li><span>Editor</span><span>Video</span></li><li><span>Mahir</span><span>Office</span></li><li><span>Analis</span><span>Data</span></li>
-          </ul>
-        <div class="hero-actions hero-actions-d rv">
-          <a href="#kontak" class="btn-solid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Langsung ke Kontak</span></a>
-        </div>
-        </div>
-      </div>
-      <div class="hero-text">
-        <h1 class="rv">I Gede Wahyu Ananta</h1>
-        <p class="hero-sub rv">Seseorang yang gemar akan berbagai ide gila, di bidang seni maupun teknis. Dari merancang hingga mewujudkannya sampai tuntas.</p>
-      </div>
-      <!-- tombol versi HP: satu baris di bawah nama + caption. Isi sama dengan yang di samping foto -->
-      <div class="hero-actions hero-actions-m rv">
-      <a href="#kontak" class="btn-solid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Langsung ke Kontak</span></a>
-    </div>
-    </div>
-  </section>
-
-  <section class="sec" id="cv">
-    <div class="wrap">
-      <div class="sec-head rv"><span class="sec-num">02</span><h2>Tentang</h2></div>
-
-      <!-- TENTANG: identitas kilat. Kartu pembuka, Situs (Karya unggulan), dan CTA. Ekosistem belajar (SCIENTECHN) ada di Portofolio. -->
-      <div class="cv-bento">
-        <div class="cv-card cv-card-hl s6 tt-hl rv">
-          <div class="tt-top">
-            <h3 class="tt-statement"><mark>Ide gila</mark> <span class="tt-arrow">→</span> <mark>karya nyata</mark></h3>
-            <p class="tt-sub">Kreatif · Teknis · End-to-end</p>
-          </div>
-          <div class="tt-main">
-            <p class="cv-intro">Kamu punya ide gila di bidang seni maupun teknologi dan ingin mewujudkannya? Kamu bisa bekerja sama dengan saya. Saya akan merancang dan mengarahkannya hingga selesai, sambil mempelajari hal-hal yang belum saya kuasai. Kita diskusikan dulu: saya riset, lalu kita jalankan setelah cocok. Saya dampingi dari gagasan awal hingga siap digunakan.</p>
-            <div class="tt-pts">
-              <div class="tt-pt"><span class="tt-lbl mono">Latar</span><p>Berasal dari dunia humaniora, tetapi gemar menjelajahi dunia saintek.</p></div>
-              <div class="tt-pt"><span class="tt-lbl mono">Cara bekerja</span><p>Ide dipecah menjadi beberapa bagian: rencanakan, eksekusi, uji, sampai selesai.</p></div>
-              <div class="tt-pt"><span class="tt-lbl mono">Yang saya jaga</span><p>Hasil yang manusiawi, sesuai keinginanmu, dan sebisa mungkin melampaui harapan.</p></div>
-            </div>
-          </div>
-        </div>
-        <!-- KARYA UNGGULAN: enam sisi dalam tiga pasang yang berlawanan. Satu pilihan per pasang; ketiga pasang bisa ditumpuk dan benar-benar mengubah tampilan situs (kelas m1a..m3b di <body>) -->
-        <aside class="ap-panel" id="proofCard"><span class="cv-bg" aria-hidden="true"></span>
-          <div class="ap-head">
-            <div class="ap-top"><span class="cv-spec-lbl mono">KARYA UNGGULAN</span><button type="button" class="ap-reset" onclick="AP.reset()">Kembali ke bawaan</button></div>
-            <h3 class="ap-title"><span class="ap-t1">Satu situs,</span> <span class="ap-em">enam sisi</span> <span class="ap-t3">saya.</span></h3>
-            <p class="ap-desc">Enam sifat saya saat bekerja, dalam tiga pasang.</p>
-          </div>
-          <ol class="ap-rows">
-              <li class="ap-row" data-i="1"><button type="button" class="ap-q" aria-pressed="false" aria-expanded="false" aria-controls="aps1" onclick="AP.toggle(this)"><span class="ap-n mono">1</span><b>Tenang rapi</b><span class="ap-d">Saya peka pada alur yang mulus dan tampilan yang simetris. Kalau rapi, saya tenang.</span><span class="ap-plus" aria-hidden="true"></span></button></li>
-              <li class="ap-row" data-i="2"><button type="button" class="ap-q" aria-pressed="false" aria-expanded="false" aria-controls="aps1" onclick="AP.toggle(this)"><span class="ap-n mono">2</span><b>Berani tegas</b><span class="ap-d">Santai di luar, tegas kalau sudah bekerja. Saya berani mengambil keputusan.</span><span class="ap-plus" aria-hidden="true"></span></button></li>
-              <li class="ap-slot" id="aps1"><div class="ap-slot-in"><div class="ap-slot-body" aria-live="polite"><p class="ap-view-d"></p><p class="ap-def" hidden>Alur dan tampilan yang rapi, dengan keputusan yang diambil secara tegas.</p></div></div></li>
-              <li class="ap-row" data-i="3"><button type="button" class="ap-q" aria-pressed="false" aria-expanded="false" aria-controls="aps2" onclick="AP.toggle(this)"><span class="ap-n mono">3</span><b>Ringkas langsung</b><span class="ap-d">Saya suka langsung ke inti: pilihan yang jelas, rekomendasi yang tegas.</span><span class="ap-plus" aria-hidden="true"></span></button></li>
-              <li class="ap-row" data-i="4"><button type="button" class="ap-q" aria-pressed="false" aria-expanded="false" aria-controls="aps2" onclick="AP.toggle(this)"><span class="ap-n mono">4</span><b>Detail mendalam</b><span class="ap-d">Kalau sesuatu penting, saya gali sampai detail yang jarang dilihat orang.</span><span class="ap-plus" aria-hidden="true"></span></button></li>
-              <li class="ap-slot" id="aps2"><div class="ap-slot-in"><div class="ap-slot-body" aria-live="polite"><p class="ap-view-d"></p><p class="ap-def" hidden>Menyesuaikan kedalaman: ringkas untuk keputusan cepat, mendalam untuk hal yang penting.</p></div></div></li>
-              <li class="ap-row" data-i="5"><button type="button" class="ap-q" aria-pressed="false" aria-expanded="false" aria-controls="aps3" onclick="AP.toggle(this)"><span class="ap-n mono">5</span><b>Kreatif bebas</b><span class="ap-d">Saya suka bereksperimen dengan ide gila, lalu menjadikannya nyata.</span><span class="ap-plus" aria-hidden="true"></span></button></li>
-              <li class="ap-row" data-i="6"><button type="button" class="ap-q" aria-pressed="false" aria-expanded="false" aria-controls="aps3" onclick="AP.toggle(this)"><span class="ap-n mono">6</span><b>Teknis presisi</b><span class="ap-d">Saya penasaran cara kerja sesuatu, dan ingin hasilnya presisi dan bisa diuji.</span><span class="ap-plus" aria-hidden="true"></span></button></li>
-              <li class="ap-slot" id="aps3"><div class="ap-slot-in"><div class="ap-slot-body" aria-live="polite"><p class="ap-view-d"></p><p class="ap-def" hidden>Eksplorasi kreatif yang bebas, dipadukan dengan ketelitian teknis yang dapat diuji.</p></div></div></li>
-          </ol>
-        </aside>
-        <div class="cv-card cv-close s6 rv"><span class="cv-bg" aria-hidden="true"></span>
-          <div class="cv-close-t"><h3>Mau lihat lebih jauh dulu?</h3><p>Terbuka untuk proyek dan konsultasi. Cek skill dan portofolio saya dulu.</p></div>
-          <div class="hero-actions cv-close-a">
-            <a href="#skill" class="btn-solid"><span>Cek Skill</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a href="#porto" class="btn-solid btn-alt"><span>Lihat Portofolio</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-          <a href="#kontak" class="link-line cv-close-c">Sudah cocok? Hubungi saya</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="skill">
-    <div class="wrap">
-      <div class="sec-head rv"><span class="sec-num">03</span><h2>Skill</h2></div>
-      <p class="overview rv" id="skillOverview"></p>
-      <div class="rv" id="skillList"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="porto">
-    <div class="wrap">
-      <div class="sec-head rv"><span class="sec-num">04</span><h2>Portofolio</h2></div>
-
-      <div class="gl rv" id="gl">
-        <div class="gl-nav"><button type="button" class="gl-prev" aria-label="Karya sebelumnya">‹</button><span class="gl-n" role="status"></span><button type="button" class="gl-next" aria-label="Karya berikutnya">›</button></div>
-        <div class="gl-track" tabindex="0" role="region" aria-label="Galeri karya"></div>
-        <div class="gl-more" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  
-
-  
-
-  <div class="threshold rv">
-    <p><span class="th-a">Segitu dulu karyanya.</span> <span>Lanjut ke pengalaman ↓</span></p>
-  </div>
-
-  <section class="sec" id="tl">
-    <div class="wrap">
-      <div class="sec-head rv"><span class="sec-num">05</span><h2>Pengalaman</h2></div>
-      <p class="overview rv">Perjalanan singkat saya di desain dan web.</p>
-
-      <div class="tl-item rv">
-        <div><div class="tl-year">2026 sampai sekarang</div><span class="tl-badge">Berlangsung</span></div>
-        <div>
-          <p class="tl-title">Mengerjakan Web CV Ini</p>
-          <p class="tl-desc">Mengerjakan web CV ini sedikit demi sedikit sambil belajar menyusun kode.</p>
-          <ul class="dot-list">
-            <li>Memecah web jadi beberapa bagian: Hero, CV, Skill, Portofolio, dan seterusnya.</li>
-            <li>Membuat fitur sticky note: formulir dan dinding catatan.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="tl-item rv">
-        <div class="tl-year">Saat ini</div>
-        <div>
-          <p class="tl-title">SMKN 3 Singaraja · DKV</p>
-          <p class="tl-desc">Mendalami desain komunikasi visual: tipografi, layout, identitas visual. Sekaligus mengembangkan sisi teknis secara mandiri di luar jam sekolah.</p>
-          <ul class="dot-list"><li>Menyelesaikan tugas identitas visual (logo, tipografi, layout) untuk beberapa proyek kelas DKV.</li><li>Produser film tugas akhir DKV: memimpin kelompok dari rencana sampai hasil akhir.</li></ul>
-        </div>
-      </div>
-      <div class="tl-item rv">
-        <div class="tl-year">2024</div>
-        <div>
-          <p class="tl-title">Mulai Membuat Web CV Personal</p>
-          <p class="tl-desc">Pertama kali serius masuk ke dunia web: belajar HTML, CSS, dan JS.</p>
-          <ul class="dot-list"><li>Belajar struktur HTML semantik dan dasar CSS layout lewat coba-coba proyek kecil berulang.</li></ul>
-        </div>
-      </div>
-      <div class="tl-item rv">
-        <div class="tl-year">2023</div>
-        <div>
-          <p class="tl-title">Mulai Belajar Desain</p>
-          <p class="tl-desc">Mulai eksplorasi Adobe Suite. Mulai suka bikin visual.</p>
-          <ul class="dot-list"><li>Menyelesaikan 3 proyek poster kelas dengan Photoshop dan Illustrator.</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="exp">
-    <div class="wrap">
-      <div class="sec-head rv"><span class="sec-num">06</span><h2>Kenali Lebih Jauh</h2></div>
-      <div class="exp-tabs rv">
-        <button class="active" data-c="an" onclick="PE.tab('an')">Analisis</button>
-        <button data-c="ga" onclick="PE.tab('ga')">Game</button>
-        <button data-c="tu" onclick="PE.tab('tu')">Tulisan</button>
-      </div>
-      <div class="exp-panel active" data-c="an">
-        <h3>Analisis &amp; Hipotesis</h3>
-        <p>Belum ada yang dipublikasikan. PDF analisis dan catatan belajar akan ditambahkan di sini.</p>
-      </div>
-      <div class="exp-panel" data-c="ga">
-        <h3>Dunia Game</h3>
-        <p>Belum ada yang dipublikasikan. ID game dan hal-hal seputar game akan ditambahkan di sini.</p>
-      </div>
-      <div class="exp-panel" data-c="tu">
-        <h3>Pikiran &amp; Tulisan</h3>
-        <p>Belum ada yang dipublikasikan. Tulisan pribadi akan ditambahkan di sini.</p>
-      </div>
-
-      <div class="sn-divider rv"><span>JEJAK PENGUNJUNG</span></div>
-      <div class="sn-wrap rv">
-        <button class="sn-add" onclick="SNDemo.toggle()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <span>Tempel Note</span>
-        </button>
-      </div>
-      <div class="sn-form" id="snForm">
-        <input type="text" id="snFormName" maxlength="30" placeholder="Nama / username">
-        <textarea rows="2" id="snFormMsg" maxlength="160" placeholder="Tulis sesuatu..."></textarea>
-        <input type="text" id="snHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <button type="button" onclick="SNDemo.submit(this)">Tempel</button>
-        <p class="sn-msg" id="snMsg" role="status" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="sec" id="kontak">
-    <div class="wrap">
-      <div class="sec-head rv"><span class="sec-num">07</span><h2>Kontak</h2></div>
-      <p class="kontak-statement rv">Yuk <em>ngobrol.</em></p>
-      <div class="kontak-list rv">
-        <a href="mailto:anantawahyu38@gmail.com" class="kontak-row"><span><span class="kontak-row-lbl">EMAIL</span><span class="kontak-row-val">anantawahyu38@gmail.com</span></span><span class="kontak-row-arr">↗</span></a>
-        <a href="https://instagram.com/wahyuannt" target="_blank" rel="noopener" class="kontak-row"><span><span class="kontak-row-lbl">INSTAGRAM</span><span class="kontak-row-val">@wahyuannt</span></span><span class="kontak-row-arr">↗</span></a>
-        <a href="https://youtube.com/@wahyuannt" target="_blank" rel="noopener" class="kontak-row"><span><span class="kontak-row-lbl">YOUTUBE</span><span class="kontak-row-val">@wahyuannt</span></span><span class="kontak-row-arr">↗</span></a>
-        <a href="https://tiktok.com/@wahyuannt" target="_blank" rel="noopener" class="kontak-row"><span><span class="kontak-row-lbl">TIKTOK</span><span class="kontak-row-val">@wahyuannt</span></span><span class="kontak-row-arr">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="end">
-  <p>Terima kasih sudah mampir. Kalau ada yang cocok, yuk ngobrol.</p>
-  <div class="end-actions">
-    <a href="#hero" class="link-line">Kembali ke atas ↑</a>
-  </div>
-</footer>
+<dialog id="alat"><button type="button" class="x" aria-label="Tutup"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button><img alt=""><b></b><p></p><ul></ul><div class="geser"><button type="button" data-a="-1" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span></span><button type="button" data-a="1" aria-label="Berikutnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7l-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></dialog>
 
 
 <script src="script.js"></script>
-
-</body>
-</html>
+</body></html>
