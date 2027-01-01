@@ -8,7 +8,7 @@ $('#theme').onclick=e=>{
  if(calm||!document.body.animate)return set();
  ganti=true;
  const r=e.currentTarget.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+4;
- // salinan halaman bertema baru, dibuka lewat lingkaran, jadi isinya tidak pernah tertutup
+ // salinan halaman bertemaa baru, dibuka lewat lingkaran, jadi isinya tidak pernah tertutup
  const v=document.createElement('div'),hal=document.createElement('div');v.className='salin';v.dataset.theme=next;v.setAttribute('aria-hidden','true');v.inert=true;
  hal.style.cssText=`position:absolute;left:0;top:${-scrollY}px;width:${root.clientWidth}px`;
  const tetap=[];for(const el of document.body.children){if(el.tagName==='SCRIPT')continue;const c=el.cloneNode(true);if(getComputedStyle(el).position==='fixed')tetap.push(c);else hal.append(c)}
